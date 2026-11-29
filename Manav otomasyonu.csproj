@@ -46,6 +46,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Form_baslangic.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form_baslangic.Designer.cs">
+      <DependentUpon>Form_baslangic.cs</DependentUpon>
+    </Compile>
     <Compile Include="Form_giris.cs">
       <SubType>Form</SubType>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

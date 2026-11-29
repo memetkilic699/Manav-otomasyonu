@@ -87,6 +87,7 @@
             this.btn_giris_yap.TabIndex = 2;
             this.btn_giris_yap.Text = "Giriş Yap";
             this.btn_giris_yap.UseVisualStyleBackColor = true;
+            this.btn_giris_yap.Click += new System.EventHandler(this.btn_giris_yap_Click);
             // 
             // Form_giris
             // 
