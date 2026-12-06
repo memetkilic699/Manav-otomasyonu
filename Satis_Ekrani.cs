@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace Manav_otomasyonu
 {
-    public partial class Form_baslangic : Form
+    public partial class Satis_Ekrani : Form
     {
-        public Form_baslangic()
+        public Satis_Ekrani()
         {
             InitializeComponent();
+        }
+
+        private void panel_sepet_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
