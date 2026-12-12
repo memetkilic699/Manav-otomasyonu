@@ -21,5 +21,10 @@ namespace Manav_otomasyonu
         {
 
         }
+
+        private void Satis_Ekrani_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

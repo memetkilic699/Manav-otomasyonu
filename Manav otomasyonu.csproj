@@ -85,6 +85,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DbBaglanti.cs" />
+    <Compile Include="Form_YonetimPenceresi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form_YonetimPenceresi.Designer.cs">
+      <DependentUpon>Form_YonetimPenceresi.cs</DependentUpon>
+    </Compile>
     <Compile Include="Satis_Ekrani.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -101,6 +107,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Form_YonetimPenceresi.resx">
+      <DependentUpon>Form_YonetimPenceresi.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Satis_Ekrani.resx">
       <DependentUpon>Satis_Ekrani.cs</DependentUpon>
     </EmbeddedResource>
