@@ -11,15 +11,17 @@ namespace Manav_otomasyonu
 {
     public partial class Satis_Ekrani : Form
     {
+        // Seçili ödeme türü ("Nakit" veya "Kart") ve satış yapan personel bilgileri
         private string seciliOdemeTuru = "Nakit";
-        // Satış işlemini yapan personelin kimlik ve ad soyad bilgisi
         private readonly int _personelId;
         private readonly string _personelAdSoyad;
 
-        // Sepet satırları, %8 KDV oranı ve oluşturulan fiş metni
+        // Sepet tablosu, %8 KDV oranı ve son işlemdeki fiş / nakit / para üstü verileri
         private DataTable sepetTablosu;
         private const decimal KdvOrani = 0.08M;
         private string sonFisMetni = string.Empty;
+        private decimal sonAlinanTutar = 0M;
+        private decimal sonParaUstu = 0M;
 
         // Parametresiz çağrıldığında varsayılan kasiyer ile başlatır
         public Satis_Ekrani() : this(1, "Kasiyer")
@@ -261,7 +263,7 @@ namespace Manav_otomasyonu
             ToplamlariHesapla();
         }
 
-        // Ara toplam, %8 KDV ve genel toplamı hesaplar
+        // Sepetteki ürünlere göre ara toplam, %8 KDV ve genel toplamı günceller
         private void ToplamlariHesapla()
         {
             decimal araToplam = 0M;
@@ -279,7 +281,7 @@ namespace Manav_otomasyonu
             if (lblGenelToplam != null) lblGenelToplam.Text = $"GENEL TOPLAM: {genelToplam:0.00} ₺";
         }
 
-        // Satışı kaydeder, stoku düşer, fiş çıktısını gösterir ve yazdırır
+        // Nakit ödemede para üstünü hesaplar, satışı ve stok düşümünü transaction ile kaydeder, fiş oluşturur
         private void BtnSatisiTamamla_Click(object sender, EventArgs e)
         {
             if (sepetTablosu.Rows.Count == 0)
@@ -297,6 +299,19 @@ namespace Manav_otomasyonu
             decimal kdvTutar = Math.Round(araToplam * KdvOrani, 2);
             decimal genelToplam = Math.Round(araToplam + kdvTutar, 2);
 
+            sonAlinanTutar = genelToplam;
+            sonParaUstu = 0M;
+
+            // Nakit seçiliyse alınan nakit tutarı sorulur ve para üstü gösterilir
+            if (seciliOdemeTuru == "Nakit")
+            {
+                if (!NakitOdemeBilgisiAl(genelToplam, out sonAlinanTutar, out sonParaUstu))
+                    return;
+
+                MessageBox.Show($"Para Üstü: {sonParaUstu:0.00} ₺", "Nakit Ödeme",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
             try
             {
                 long satisId;
@@ -313,7 +328,7 @@ namespace Manav_otomasyonu
                         {
                             satisCmd.Parameters.AddWithValue("@personelId", _personelId);
                             satisCmd.Parameters.AddWithValue("@toplamTutar", genelToplam);
-                            satisCmd.Parameters.AddWithValue("@odemeTuru", "Nakit");
+                            satisCmd.Parameters.AddWithValue("@odemeTuru", seciliOdemeTuru);
                             satisId = Convert.ToInt64(satisCmd.ExecuteScalar());
                         }
 
@@ -353,7 +368,9 @@ namespace Manav_otomasyonu
                     }
                 }
 
-                sonFisMetni = FisMetniOlustur(satisId, araToplam, kdvTutar, genelToplam);
+                // Ödeme türü ve nakit detaylarını içeren fiş metnini üretip ekranda gösterir ve yazdırır
+                sonFisMetni = FisMetniOlustur(satisId, araToplam, kdvTutar, genelToplam,
+                    seciliOdemeTuru, sonAlinanTutar, sonParaUstu);
                 if (rtbFisCiktisi != null) rtbFisCiktisi.Text = sonFisMetni;
 
                 FisiYazdir();
@@ -369,8 +386,110 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Fiş metnini oluşturur
-        private string FisMetniOlustur(long satisId, decimal araToplam, decimal kdvTutar, decimal genelToplam)
+        // Nakit ödemede alınan tutarı sorar ve para üstünü hesaplar
+        private bool NakitOdemeBilgisiAl(decimal genelToplam, out decimal alinanTutar, out decimal paraUstu)
+        {
+            alinanTutar = genelToplam;
+            paraUstu = 0M;
+
+            using (Form prompt = new Form())
+            {
+                prompt.Width = 340;
+                prompt.Height = 170;
+                prompt.FormBorderStyle = FormBorderStyle.FixedDialog;
+                prompt.Text = "Nakit Ödeme - Para Üstü";
+                prompt.StartPosition = FormStartPosition.CenterParent;
+                prompt.MaximizeBox = false;
+                prompt.MinimizeBox = false;
+
+                Label lblBilgi = new Label
+                {
+                    Left = 16,
+                    Top = 14,
+                    Width = 290,
+                    Text = $"Genel Toplam: {genelToplam:0.00} ₺\nAlınan Nakit Tutar (₺):"
+                };
+
+                TextBox txtTutar = new TextBox
+                {
+                    Left = 16,
+                    Top = 54,
+                    Width = 290,
+                    Text = genelToplam.ToString("0.00")
+                };
+
+                Button btnOnay = new Button
+                {
+                    Text = "Tamam",
+                    Left = 216,
+                    Width = 90,
+                    Top = 88,
+                    DialogResult = DialogResult.OK
+                };
+
+                prompt.Controls.Add(lblBilgi);
+                prompt.Controls.Add(txtTutar);
+                prompt.Controls.Add(btnOnay);
+                prompt.AcceptButton = btnOnay;
+
+                if (prompt.ShowDialog(this) != DialogResult.OK)
+                    return false;
+
+                string giris = txtTutar.Text.Replace(',', '.').Trim();
+                if (!decimal.TryParse(giris, System.Globalization.NumberStyles.Any,
+                    System.Globalization.CultureInfo.InvariantCulture, out alinanTutar) || alinanTutar < genelToplam)
+                {
+                    MessageBox.Show($"Lütfen genel toplamdan ({genelToplam:0.00} ₺) düşük olmayan geçerli bir tutar girin.",
+                        "Geçersiz Tutar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                paraUstu = Math.Round(alinanTutar - genelToplam, 2);
+                return true;
+            }
+        }
+
+        // Seçili ödeme türünü ("Nakit" veya "Kart") kaydeder ve butonların rengini günceller
+        private void OdemeTuruSec(string tur, Button nakitBtn, Button kartBtn)
+        {
+            seciliOdemeTuru = tur;
+
+            if (nakitBtn != null)
+            {
+                nakitBtn.BackColor = tur == "Nakit"
+                    ? Color.FromArgb(27, 94, 32)
+                    : Color.FromArgb(129, 199, 132);
+            }
+
+            if (kartBtn != null)
+            {
+                kartBtn.BackColor = tur == "Kart"
+                    ? Color.FromArgb(13, 71, 161)
+                    : Color.FromArgb(100, 181, 246);
+            }
+
+            Control[] lblDurum = this.Controls.Find("lblOdemeDurumu", true);
+            if (lblDurum.Length > 0 && lblDurum[0] is Label durumLabel)
+            {
+                durumLabel.Text = $"Ödeme Türü: {seciliOdemeTuru}";
+            }
+        }
+
+        // Nakit butonuna tıklandığında ödeme türünü Nakit olarak seçer
+        private void btnOdemeNakit_Click(object sender, EventArgs e)
+        {
+            OdemeTuruSec("Nakit", btnOdemeNakit, btnOdemeKart);
+        }
+
+        // Kart butonuna tıklandığında ödeme türünü Kart olarak seçer
+        private void btnOdemeKart_Click(object sender, EventArgs e)
+        {
+            OdemeTuruSec("Kart", btnOdemeNakit, btnOdemeKart);
+        }
+
+        // Fiş çıktısında ödeme türünü (Nakit / Kart) ve nakit ise alınan tutar ile para üstünü yazar
+        private string FisMetniOlustur(long satisId, decimal araToplam, decimal kdvTutar, decimal genelToplam,
+            string odemeTuru, decimal alinanTutar, decimal paraUstu)
         {
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("====================================");
@@ -379,6 +498,7 @@ namespace Manav_otomasyonu
             sb.AppendLine($"Fiş No   : #{satisId}");
             sb.AppendLine($"Tarih    : {DateTime.Now:dd.MM.yyyy HH:mm}");
             sb.AppendLine($"Kasiyer  : {_personelAdSoyad}");
+            sb.AppendLine($"Ödeme    : {odemeTuru}");
             sb.AppendLine("------------------------------------");
             sb.AppendLine("Ürün          Miktar  Fiyat  Tutar");
             sb.AppendLine("------------------------------------");
@@ -398,6 +518,13 @@ namespace Manav_otomasyonu
             sb.AppendLine($"Ara Toplam  : {araToplam:0.00} ₺");
             sb.AppendLine($"KDV (%8)    : {kdvTutar:0.00} ₺");
             sb.AppendLine($"GENEL TOPLAM: {genelToplam:0.00} ₺");
+
+            if (odemeTuru == "Nakit")
+            {
+                sb.AppendLine($"Alınan Nakit: {alinanTutar:0.00} ₺");
+                sb.AppendLine($"Para Üstü   : {paraUstu:0.00} ₺");
+            }
+
             sb.AppendLine("====================================");
             return sb.ToString();
         }
@@ -440,35 +567,6 @@ namespace Manav_otomasyonu
             public string Birim { get; set; }
             public decimal Fiyat { get; set; }
             public decimal Stok { get; set; }
-        }
-        // Seçili ödeme türünü ("Nakit" veya "Kart") saklar ve buton renklerini günceller
-        private void OdemeTuruSec(string tur, Button nakitBtn, Button kartBtn)
-        {
-            seciliOdemeTuru = tur;
-
-            if (nakitBtn != null)
-            {
-                nakitBtn.BackColor = tur == "Nakit"
-                    ? Color.FromArgb(27, 94, 32)
-                    : Color.FromArgb(129, 199, 132);
-            }
-
-            if (kartBtn != null)
-            {
-                kartBtn.BackColor = tur == "Kart"
-                    ? Color.FromArgb(13, 71, 161)
-                    : Color.FromArgb(100, 181, 246);
-            }
-        }
-
-        private void btnOdemeNakit_Click(object sender, EventArgs e)
-        {
-            OdemeTuruSec("Nakit", btnOdemeNakit, btnOdemeKart);
-        }
-
-        private void btnOdemeKart_Click(object sender, EventArgs e)
-        {
-            OdemeTuruSec("Kart", btnOdemeNakit, btnOdemeKart);
         }
     }
 }
