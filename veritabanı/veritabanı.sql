@@ -11,15 +11,18 @@ SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
 
-
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Veritabanı: `manav_otomasyon`
+-- Veritabanı: `manav_otomasyon` (başka bilgisayarda yoksa otomatik oluşturur ve seçer)
 --
+CREATE DATABASE IF NOT EXISTS `manav_otomasyon`
+  DEFAULT CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+USE `manav_otomasyon`;
 
 -- --------------------------------------------------------
 
@@ -202,6 +205,12 @@ ALTER TABLE `satislar`
 ALTER TABLE `satis_detay`
   ADD CONSTRAINT `fk_detay_satis` FOREIGN KEY (`satis_id`) REFERENCES `satislar` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_detay_urun` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- İsteğe bağlı: satislar tablosuna alınan tutar ve para üstü sütunu eklemek istersen açabilirsin:
+-- ALTER TABLE `satislar`
+--   ADD COLUMN `alinan_tutar` decimal(10,2) DEFAULT NULL AFTER `odeme_turu`,
+--   ADD COLUMN `para_ustu` decimal(10,2) DEFAULT NULL AFTER `alinan_tutar`;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
