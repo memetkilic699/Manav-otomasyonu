@@ -43,13 +43,10 @@
             this.lblAraToplam = new System.Windows.Forms.Label();
             this.dgvSepet = new System.Windows.Forms.DataGridView();
             this.lblSepetBaslik = new System.Windows.Forms.Label();
-            this.panel_MudurBar = new System.Windows.Forms.Panel();
-            this.btnYonetimPenceresi = new System.Windows.Forms.Button();
             this.panel_UrunSecimi.SuspendLayout();
             this.panel_Sepet.SuspendLayout();
             this.panel_FisOnizleme.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSepet)).BeginInit();
-            this.panel_MudurBar.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel_UrunSecimi
@@ -103,7 +100,6 @@
             // 
             // panel_Sepet
             // 
-            this.panel_Sepet.Controls.Add(this.panel_MudurBar);
             this.panel_Sepet.Controls.Add(this.panel_FisOnizleme);
             this.panel_Sepet.Controls.Add(this.btnSatisiTamamla);
             this.panel_Sepet.Controls.Add(this.lblGenelToplam);
@@ -132,11 +128,11 @@
             // 
             this.rtbFisCiktisi.BackColor = System.Drawing.Color.Silver;
             this.rtbFisCiktisi.Font = new System.Drawing.Font("Consolas", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.rtbFisCiktisi.Location = new System.Drawing.Point(15, 90);
+            this.rtbFisCiktisi.Location = new System.Drawing.Point(15, 63);
             this.rtbFisCiktisi.Name = "rtbFisCiktisi";
             this.rtbFisCiktisi.ReadOnly = true;
             this.rtbFisCiktisi.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
-            this.rtbFisCiktisi.Size = new System.Drawing.Size(300, 570);
+            this.rtbFisCiktisi.Size = new System.Drawing.Size(300, 597);
             this.rtbFisCiktisi.TabIndex = 1;
             this.rtbFisCiktisi.Text = "";
             // 
@@ -144,7 +140,7 @@
             // 
             this.lblFisBaslik.AutoSize = true;
             this.lblFisBaslik.Font = new System.Drawing.Font("Segoe UI", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lblFisBaslik.Location = new System.Drawing.Point(10, 50);
+            this.lblFisBaslik.Location = new System.Drawing.Point(3, 11);
             this.lblFisBaslik.Name = "lblFisBaslik";
             this.lblFisBaslik.Size = new System.Drawing.Size(159, 30);
             this.lblFisBaslik.TabIndex = 0;
@@ -200,46 +196,25 @@
             this.dgvSepet.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvSepet.BackgroundColor = System.Drawing.Color.Silver;
             this.dgvSepet.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvSepet.Location = new System.Drawing.Point(20, 90);
+            this.dgvSepet.Location = new System.Drawing.Point(20, 63);
             this.dgvSepet.Name = "dgvSepet";
             this.dgvSepet.RowHeadersVisible = false;
             this.dgvSepet.RowHeadersWidth = 51;
             this.dgvSepet.RowTemplate.Height = 24;
             this.dgvSepet.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvSepet.Size = new System.Drawing.Size(420, 402);
+            this.dgvSepet.Size = new System.Drawing.Size(420, 418);
             this.dgvSepet.TabIndex = 1;
             // 
             // lblSepetBaslik
             // 
             this.lblSepetBaslik.AutoSize = true;
             this.lblSepetBaslik.Font = new System.Drawing.Font("Segoe UI", 13.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.lblSepetBaslik.Location = new System.Drawing.Point(15, 50);
+            this.lblSepetBaslik.Location = new System.Drawing.Point(15, 11);
             this.lblSepetBaslik.Name = "lblSepetBaslik";
             this.lblSepetBaslik.Size = new System.Drawing.Size(194, 30);
             this.lblSepetBaslik.TabIndex = 0;
             this.lblSepetBaslik.Text = "ALIŞVERİŞ SEPETİ";
-            // 
-            // panel_MudurBar
-            // 
-            this.panel_MudurBar.BackColor = System.Drawing.Color.DarkSlateGray;
-            this.panel_MudurBar.Controls.Add(this.btnYonetimPenceresi);
-            this.panel_MudurBar.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel_MudurBar.Location = new System.Drawing.Point(0, 0);
-            this.panel_MudurBar.Name = "panel_MudurBar";
-            this.panel_MudurBar.Size = new System.Drawing.Size(702, 50);
-            this.panel_MudurBar.TabIndex = 2;
-            // 
-            // btnYonetimPenceresi
-            // 
-            this.btnYonetimPenceresi.BackColor = System.Drawing.Color.DarkCyan;
-            this.btnYonetimPenceresi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btnYonetimPenceresi.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnYonetimPenceresi.Location = new System.Drawing.Point(15, 10);
-            this.btnYonetimPenceresi.Name = "btnYonetimPenceresi";
-            this.btnYonetimPenceresi.Size = new System.Drawing.Size(650, 28);
-            this.btnYonetimPenceresi.TabIndex = 0;
-            this.btnYonetimPenceresi.Text = "Yönetim Paneli";
-            this.btnYonetimPenceresi.UseVisualStyleBackColor = false;
+            this.lblSepetBaslik.Click += new System.EventHandler(this.lblSepetBaslik_Click);
             // 
             // Satis_Ekrani
             // 
@@ -258,12 +233,11 @@
             this.panel_FisOnizleme.ResumeLayout(false);
             this.panel_FisOnizleme.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSepet)).EndInit();
-            this.panel_MudurBar.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
 
-        #endregion
+        #endregion 
 
         private System.Windows.Forms.Panel panel_UrunSecimi;
         private System.Windows.Forms.Button btnKategoriYesillik;
@@ -280,7 +254,5 @@
         private System.Windows.Forms.Panel panel_FisOnizleme;
         private System.Windows.Forms.Label lblFisBaslik;
         private System.Windows.Forms.RichTextBox rtbFisCiktisi;
-        private System.Windows.Forms.Panel panel_MudurBar;
-        private System.Windows.Forms.Button btnYonetimPenceresi;
     }
 }

@@ -56,6 +56,7 @@
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.mnuStokGuncelle = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPersonel = new System.Windows.Forms.ToolStripMenuItem();
+            this.satışEkranıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.panelStok.SuspendLayout();
             this.panelPersonel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).BeginInit();
@@ -312,26 +313,34 @@
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuStokGuncelle,
-            this.mnuPersonel});
+            this.mnuPersonel,
+            this.satışEkranıToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1472, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(1472, 28);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
             // mnuStokGuncelle
             // 
             this.mnuStokGuncelle.Name = "mnuStokGuncelle";
-            this.mnuStokGuncelle.Size = new System.Drawing.Size(113, 26);
+            this.mnuStokGuncelle.Size = new System.Drawing.Size(113, 24);
             this.mnuStokGuncelle.Text = "Stok Güncelle";
             this.mnuStokGuncelle.Click += new System.EventHandler(this.mnuStokGuncelle_Click);
             // 
             // mnuPersonel
             // 
             this.mnuPersonel.Name = "mnuPersonel";
-            this.mnuPersonel.Size = new System.Drawing.Size(78, 26);
+            this.mnuPersonel.Size = new System.Drawing.Size(78, 24);
             this.mnuPersonel.Text = "Personel";
             this.mnuPersonel.Click += new System.EventHandler(this.mnuPersonel_Click);
+            // 
+            // satışEkranıToolStripMenuItem
+            // 
+            this.satışEkranıToolStripMenuItem.Name = "satışEkranıToolStripMenuItem";
+            this.satışEkranıToolStripMenuItem.Size = new System.Drawing.Size(98, 24);
+            this.satışEkranıToolStripMenuItem.Text = "Satış Ekranı";
+            this.satışEkranıToolStripMenuItem.Click += new System.EventHandler(this.satışEkranıToolStripMenuItem_Click);
             // 
             // Form_YonetimPenceresi
             // 
@@ -387,5 +396,6 @@
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem mnuStokGuncelle;
         private System.Windows.Forms.ToolStripMenuItem mnuPersonel;
+        private System.Windows.Forms.ToolStripMenuItem satışEkranıToolStripMenuItem;
     }
 }

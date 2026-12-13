@@ -342,7 +342,24 @@ private void dgvPersoneller_CellClick(object sender, DataGridViewCellEventArgs e
                 txtSifre.Clear();                                                              // Yeni şifre girilecekse kutuyu boşaltır
             }
         }
+
+       
+            private void mnuSatisEkrani_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Satis_Ekrani satisFormu = new Satis_Ekrani();
+            satisFormu.ShowDialog();
+            this.Show(); // Satış ekranı kapanınca yönetim ekranına geri dönsün
+        }
+        private void satışEkranıToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Satis_Ekrani satisFormu = new Satis_Ekrani();
+            satisFormu.ShowDialog();
+            this.Show();
+        }
     }
     }
+    
     
     
