@@ -28,68 +28,39 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.panelStok = new System.Windows.Forms.Panel();
+            this.btnUrunKaydet = new System.Windows.Forms.Button();
+            this.txtStok = new System.Windows.Forms.TextBox();
+            this.lblStok = new System.Windows.Forms.Label();
+            this.txtFiyat = new System.Windows.Forms.TextBox();
+            this.lblFiyat = new System.Windows.Forms.Label();
+            this.cmbKategori = new System.Windows.Forms.ComboBox();
+            this.lblKategori = new System.Windows.Forms.Label();
+            this.txtUrunAdi = new System.Windows.Forms.TextBox();
+            this.lblUrunAdi = new System.Windows.Forms.Label();
+            this.panelPersonel = new System.Windows.Forms.Panel();
+            this.btnPersonelSil = new System.Windows.Forms.Button();
+            this.button4 = new System.Windows.Forms.Button();
+            this.btnSifreYenile = new System.Windows.Forms.Button();
+            this.btnPersonelGuncelle = new System.Windows.Forms.Button();
+            this.btnPersonelEkle = new System.Windows.Forms.Button();
+            this.cmbRol = new System.Windows.Forms.ComboBox();
+            this.lblRol = new System.Windows.Forms.Label();
+            this.txtSifre = new System.Windows.Forms.TextBox();
+            this.lblSifre = new System.Windows.Forms.Label();
+            this.txtKullaniciAdi = new System.Windows.Forms.TextBox();
+            this.lblKullaniciAdi = new System.Windows.Forms.Label();
+            this.txtAdSoyad = new System.Windows.Forms.TextBox();
+            this.lblAdSoyad = new System.Windows.Forms.Label();
+            this.dgvPersoneller = new System.Windows.Forms.DataGridView();
+            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.mnuStokGuncelle = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPersonel = new System.Windows.Forms.ToolStripMenuItem();
-            this.panelStok = new System.Windows.Forms.Panel();
-            this.lblUrunAdi = new System.Windows.Forms.Label();
-            this.txtUrunAdi = new System.Windows.Forms.TextBox();
-            this.lblKategori = new System.Windows.Forms.Label();
-            this.cmbKategori = new System.Windows.Forms.ComboBox();
-            this.lblFiyat = new System.Windows.Forms.Label();
-            this.txtFiyat = new System.Windows.Forms.TextBox();
-            this.lblStok = new System.Windows.Forms.Label();
-            this.txtStok = new System.Windows.Forms.TextBox();
-            this.btnUrunKaydet = new System.Windows.Forms.Button();
-            this.panelPersonel = new System.Windows.Forms.Panel();
-            this.dgvPersoneller = new System.Windows.Forms.DataGridView();
-            this.lblAdSoyad = new System.Windows.Forms.Label();
-            this.txtAdSoyad = new System.Windows.Forms.TextBox();
-            this.lblKullaniciAdi = new System.Windows.Forms.Label();
-            this.txtKullaniciAdi = new System.Windows.Forms.TextBox();
-            this.lblSifre = new System.Windows.Forms.Label();
-            this.txtSifre = new System.Windows.Forms.TextBox();
-            this.lblRol = new System.Windows.Forms.Label();
-            this.cmbRol = new System.Windows.Forms.ComboBox();
-            this.btnPersonelEkle = new System.Windows.Forms.Button();
-            this.btnPersonelGuncelle = new System.Windows.Forms.Button();
-            this.btnSifreYenile = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.btnPersonelSil = new System.Windows.Forms.Button();
-            this.menuStrip1 = new System.Windows.Forms.MenuStrip();
-            this.stokGüncelleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.personelToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.contextMenuStrip1.SuspendLayout();
             this.panelStok.SuspendLayout();
             this.panelPersonel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).BeginInit();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // contextMenuStrip1
-            // 
-            this.contextMenuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
-            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuStokGuncelle});
-            this.contextMenuStrip1.Name = "contextMenuStrip1";
-            this.contextMenuStrip1.Size = new System.Drawing.Size(169, 28);
-            this.contextMenuStrip1.Opening += new System.ComponentModel.CancelEventHandler(this.contextMenuStrip1_Opening);
-            // 
-            // mnuStokGuncelle
-            // 
-            this.mnuStokGuncelle.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuPersonel});
-            this.mnuStokGuncelle.Name = "mnuStokGuncelle";
-            this.mnuStokGuncelle.Size = new System.Drawing.Size(168, 24);
-            this.mnuStokGuncelle.Text = "Stok Güncelle";
-            // 
-            // mnuPersonel
-            // 
-            this.mnuPersonel.Name = "mnuPersonel";
-            this.mnuPersonel.Size = new System.Drawing.Size(224, 26);
-            this.mnuPersonel.Text = "Personel";
-            this.mnuPersonel.Click += new System.EventHandler(this.mnuPersonel_Click);
             // 
             // panelStok
             // 
@@ -109,28 +80,45 @@
             this.panelStok.TabIndex = 1;
             this.panelStok.Paint += new System.Windows.Forms.PaintEventHandler(this.panelStok_Paint);
             // 
-            // lblUrunAdi
+            // btnUrunKaydet
             // 
-            this.lblUrunAdi.Location = new System.Drawing.Point(25, 25);
-            this.lblUrunAdi.Name = "lblUrunAdi";
-            this.lblUrunAdi.Size = new System.Drawing.Size(80, 20);
-            this.lblUrunAdi.TabIndex = 0;
-            this.lblUrunAdi.Text = "Ürün Adı :";
+            this.btnUrunKaydet.Location = new System.Drawing.Point(115, 190);
+            this.btnUrunKaydet.Name = "btnUrunKaydet";
+            this.btnUrunKaydet.Size = new System.Drawing.Size(220, 38);
+            this.btnUrunKaydet.TabIndex = 8;
+            this.btnUrunKaydet.Text = "Stok / Ürün Kaydet";
+            this.btnUrunKaydet.UseVisualStyleBackColor = true;
+            this.btnUrunKaydet.Click += new System.EventHandler(this.btnUrunKaydet_Click);
             // 
-            // txtUrunAdi
+            // txtStok
             // 
-            this.txtUrunAdi.Location = new System.Drawing.Point(115, 22);
-            this.txtUrunAdi.Name = "txtUrunAdi";
-            this.txtUrunAdi.Size = new System.Drawing.Size(220, 22);
-            this.txtUrunAdi.TabIndex = 1;
+            this.txtStok.Location = new System.Drawing.Point(115, 142);
+            this.txtStok.Name = "txtStok";
+            this.txtStok.Size = new System.Drawing.Size(140, 22);
+            this.txtStok.TabIndex = 7;
             // 
-            // lblKategori
+            // lblStok
             // 
-            this.lblKategori.Location = new System.Drawing.Point(25, 65);
-            this.lblKategori.Name = "lblKategori";
-            this.lblKategori.Size = new System.Drawing.Size(80, 20);
-            this.lblKategori.TabIndex = 2;
-            this.lblKategori.Text = "Kategori:";
+            this.lblStok.Location = new System.Drawing.Point(25, 145);
+            this.lblStok.Name = "lblStok";
+            this.lblStok.Size = new System.Drawing.Size(80, 20);
+            this.lblStok.TabIndex = 6;
+            this.lblStok.Text = "Stok (Kg):";
+            // 
+            // txtFiyat
+            // 
+            this.txtFiyat.Location = new System.Drawing.Point(115, 102);
+            this.txtFiyat.Name = "txtFiyat";
+            this.txtFiyat.Size = new System.Drawing.Size(140, 22);
+            this.txtFiyat.TabIndex = 5;
+            // 
+            // lblFiyat
+            // 
+            this.lblFiyat.Location = new System.Drawing.Point(25, 105);
+            this.lblFiyat.Name = "lblFiyat";
+            this.lblFiyat.Size = new System.Drawing.Size(85, 20);
+            this.lblFiyat.TabIndex = 4;
+            this.lblFiyat.Text = "Fiyat (TL/Kg):";
             // 
             // cmbKategori
             // 
@@ -145,44 +133,28 @@
             this.cmbKategori.Size = new System.Drawing.Size(220, 24);
             this.cmbKategori.TabIndex = 3;
             // 
-            // lblFiyat
+            // lblKategori
             // 
-            this.lblFiyat.Location = new System.Drawing.Point(25, 105);
-            this.lblFiyat.Name = "lblFiyat";
-            this.lblFiyat.Size = new System.Drawing.Size(85, 20);
-            this.lblFiyat.TabIndex = 4;
-            this.lblFiyat.Text = "Fiyat (TL/Kg):";
+            this.lblKategori.Location = new System.Drawing.Point(25, 65);
+            this.lblKategori.Name = "lblKategori";
+            this.lblKategori.Size = new System.Drawing.Size(80, 20);
+            this.lblKategori.TabIndex = 2;
+            this.lblKategori.Text = "Kategori:";
             // 
-            // txtFiyat
+            // txtUrunAdi
             // 
-            this.txtFiyat.Location = new System.Drawing.Point(115, 102);
-            this.txtFiyat.Name = "txtFiyat";
-            this.txtFiyat.Size = new System.Drawing.Size(140, 22);
-            this.txtFiyat.TabIndex = 5;
+            this.txtUrunAdi.Location = new System.Drawing.Point(115, 22);
+            this.txtUrunAdi.Name = "txtUrunAdi";
+            this.txtUrunAdi.Size = new System.Drawing.Size(220, 22);
+            this.txtUrunAdi.TabIndex = 1;
             // 
-            // lblStok
+            // lblUrunAdi
             // 
-            this.lblStok.Location = new System.Drawing.Point(25, 145);
-            this.lblStok.Name = "lblStok";
-            this.lblStok.Size = new System.Drawing.Size(80, 20);
-            this.lblStok.TabIndex = 6;
-            this.lblStok.Text = "Stok (Kg):";
-            // 
-            // txtStok
-            // 
-            this.txtStok.Location = new System.Drawing.Point(115, 142);
-            this.txtStok.Name = "txtStok";
-            this.txtStok.Size = new System.Drawing.Size(140, 22);
-            this.txtStok.TabIndex = 7;
-            // 
-            // btnUrunKaydet
-            // 
-            this.btnUrunKaydet.Location = new System.Drawing.Point(115, 190);
-            this.btnUrunKaydet.Name = "btnUrunKaydet";
-            this.btnUrunKaydet.Size = new System.Drawing.Size(220, 38);
-            this.btnUrunKaydet.TabIndex = 8;
-            this.btnUrunKaydet.Text = "Stok / Ürün Kaydet";
-            this.btnUrunKaydet.UseVisualStyleBackColor = true;
+            this.lblUrunAdi.Location = new System.Drawing.Point(25, 25);
+            this.lblUrunAdi.Name = "lblUrunAdi";
+            this.lblUrunAdi.Size = new System.Drawing.Size(80, 20);
+            this.lblUrunAdi.TabIndex = 0;
+            this.lblUrunAdi.Text = "Ürün Adı :";
             // 
             // panelPersonel
             // 
@@ -201,10 +173,124 @@
             this.panelPersonel.Controls.Add(this.txtAdSoyad);
             this.panelPersonel.Controls.Add(this.lblAdSoyad);
             this.panelPersonel.Controls.Add(this.dgvPersoneller);
-            this.panelPersonel.Location = new System.Drawing.Point(15, 35);
+            this.panelPersonel.Location = new System.Drawing.Point(668, 97);
             this.panelPersonel.Name = "panelPersonel";
             this.panelPersonel.Size = new System.Drawing.Size(620, 355);
             this.panelPersonel.TabIndex = 2;
+            // 
+            // btnPersonelSil
+            // 
+            this.btnPersonelSil.Location = new System.Drawing.Point(459, 272);
+            this.btnPersonelSil.Name = "btnPersonelSil";
+            this.btnPersonelSil.Size = new System.Drawing.Size(144, 35);
+            this.btnPersonelSil.TabIndex = 13;
+            this.btnPersonelSil.Text = "Personel Çıkar";
+            this.btnPersonelSil.UseVisualStyleBackColor = true;
+            this.btnPersonelSil.Click += new System.EventHandler(this.btnPersonelSil_Click);
+            // 
+            // button4
+            // 
+            this.button4.Location = new System.Drawing.Point(526, 295);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(8, 8);
+            this.button4.TabIndex = 12;
+            this.button4.Text = "button4";
+            this.button4.UseVisualStyleBackColor = true;
+            // 
+            // btnSifreYenile
+            // 
+            this.btnSifreYenile.Location = new System.Drawing.Point(321, 272);
+            this.btnSifreYenile.Name = "btnSifreYenile";
+            this.btnSifreYenile.Size = new System.Drawing.Size(130, 35);
+            this.btnSifreYenile.TabIndex = 11;
+            this.btnSifreYenile.Text = "Şifre Yenile";
+            this.btnSifreYenile.UseVisualStyleBackColor = true;
+            this.btnSifreYenile.Click += new System.EventHandler(this.btnSifreYenile_Click);
+            // 
+            // btnPersonelGuncelle
+            // 
+            this.btnPersonelGuncelle.Location = new System.Drawing.Point(158, 272);
+            this.btnPersonelGuncelle.Name = "btnPersonelGuncelle";
+            this.btnPersonelGuncelle.Size = new System.Drawing.Size(155, 35);
+            this.btnPersonelGuncelle.TabIndex = 10;
+            this.btnPersonelGuncelle.Text = "Bilgi / Yetki Güncelle";
+            this.btnPersonelGuncelle.UseVisualStyleBackColor = true;
+            this.btnPersonelGuncelle.Click += new System.EventHandler(this.btnPersonelGuncelle_Click);
+            // 
+            // btnPersonelEkle
+            // 
+            this.btnPersonelEkle.Location = new System.Drawing.Point(15, 272);
+            this.btnPersonelEkle.Name = "btnPersonelEkle";
+            this.btnPersonelEkle.Size = new System.Drawing.Size(135, 35);
+            this.btnPersonelEkle.TabIndex = 9;
+            this.btnPersonelEkle.Text = "Personel Ekle";
+            this.btnPersonelEkle.UseVisualStyleBackColor = true;
+            this.btnPersonelEkle.Click += new System.EventHandler(this.btnPersonelEkle_Click);
+            // 
+            // cmbRol
+            // 
+            this.cmbRol.FormattingEnabled = true;
+            this.cmbRol.Items.AddRange(new object[] {
+            "Mudur",
+            "Kasiyer",
+            "Cavus"});
+            this.cmbRol.Location = new System.Drawing.Point(405, 225);
+            this.cmbRol.Name = "cmbRol";
+            this.cmbRol.Size = new System.Drawing.Size(198, 24);
+            this.cmbRol.TabIndex = 8;
+            // 
+            // lblRol
+            // 
+            this.lblRol.Location = new System.Drawing.Point(310, 228);
+            this.lblRol.Name = "lblRol";
+            this.lblRol.Size = new System.Drawing.Size(90, 20);
+            this.lblRol.TabIndex = 7;
+            this.lblRol.Text = "Yetki (Rol):";
+            // 
+            // txtSifre
+            // 
+            this.txtSifre.Location = new System.Drawing.Point(105, 225);
+            this.txtSifre.Name = "txtSifre";
+            this.txtSifre.Size = new System.Drawing.Size(185, 22);
+            this.txtSifre.TabIndex = 6;
+            // 
+            // lblSifre
+            // 
+            this.lblSifre.Location = new System.Drawing.Point(15, 228);
+            this.lblSifre.Name = "lblSifre";
+            this.lblSifre.Size = new System.Drawing.Size(85, 20);
+            this.lblSifre.TabIndex = 5;
+            this.lblSifre.Text = "Şifre:";
+            // 
+            // txtKullaniciAdi
+            // 
+            this.txtKullaniciAdi.Location = new System.Drawing.Point(405, 185);
+            this.txtKullaniciAdi.Name = "txtKullaniciAdi";
+            this.txtKullaniciAdi.Size = new System.Drawing.Size(198, 22);
+            this.txtKullaniciAdi.TabIndex = 4;
+            // 
+            // lblKullaniciAdi
+            // 
+            this.lblKullaniciAdi.Location = new System.Drawing.Point(310, 188);
+            this.lblKullaniciAdi.Name = "lblKullaniciAdi";
+            this.lblKullaniciAdi.Size = new System.Drawing.Size(90, 20);
+            this.lblKullaniciAdi.TabIndex = 3;
+            this.lblKullaniciAdi.Text = "Kullanıcı Adı:";
+            // 
+            // txtAdSoyad
+            // 
+            this.txtAdSoyad.Location = new System.Drawing.Point(105, 185);
+            this.txtAdSoyad.Name = "txtAdSoyad";
+            this.txtAdSoyad.Size = new System.Drawing.Size(185, 22);
+            this.txtAdSoyad.TabIndex = 2;
+            // 
+            // lblAdSoyad
+            // 
+            this.lblAdSoyad.Location = new System.Drawing.Point(15, 188);
+            this.lblAdSoyad.Name = "lblAdSoyad";
+            this.lblAdSoyad.Size = new System.Drawing.Size(85, 20);
+            this.lblAdSoyad.TabIndex = 1;
+            this.lblAdSoyad.Text = "Ad Soyad:";
             // 
             // dgvPersoneller
             // 
@@ -219,140 +305,33 @@
             this.dgvPersoneller.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvPersoneller.Size = new System.Drawing.Size(588, 155);
             this.dgvPersoneller.TabIndex = 0;
-            // 
-            // lblAdSoyad
-            // 
-            this.lblAdSoyad.Location = new System.Drawing.Point(15, 188);
-            this.lblAdSoyad.Name = "lblAdSoyad";
-            this.lblAdSoyad.Size = new System.Drawing.Size(85, 20);
-            this.lblAdSoyad.TabIndex = 1;
-            this.lblAdSoyad.Text = "Ad Soyad:";
-            // 
-            // txtAdSoyad
-            // 
-            this.txtAdSoyad.Location = new System.Drawing.Point(105, 185);
-            this.txtAdSoyad.Name = "txtAdSoyad";
-            this.txtAdSoyad.Size = new System.Drawing.Size(185, 22);
-            this.txtAdSoyad.TabIndex = 2;
-            // 
-            // lblKullaniciAdi
-            // 
-            this.lblKullaniciAdi.Location = new System.Drawing.Point(310, 188);
-            this.lblKullaniciAdi.Name = "lblKullaniciAdi";
-            this.lblKullaniciAdi.Size = new System.Drawing.Size(90, 20);
-            this.lblKullaniciAdi.TabIndex = 3;
-            this.lblKullaniciAdi.Text = "Kullanıcı Adı:";
-            // 
-            // txtKullaniciAdi
-            // 
-            this.txtKullaniciAdi.Location = new System.Drawing.Point(405, 185);
-            this.txtKullaniciAdi.Name = "txtKullaniciAdi";
-            this.txtKullaniciAdi.Size = new System.Drawing.Size(198, 22);
-            this.txtKullaniciAdi.TabIndex = 4;
-            // 
-            // lblSifre
-            // 
-            this.lblSifre.Location = new System.Drawing.Point(15, 228);
-            this.lblSifre.Name = "lblSifre";
-            this.lblSifre.Size = new System.Drawing.Size(85, 20);
-            this.lblSifre.TabIndex = 5;
-            this.lblSifre.Text = "Şifre:";
-            // 
-            // txtSifre
-            // 
-            this.txtSifre.Location = new System.Drawing.Point(105, 225);
-            this.txtSifre.Name = "txtSifre";
-            this.txtSifre.Size = new System.Drawing.Size(185, 22);
-            this.txtSifre.TabIndex = 6;
-            // 
-            // lblRol
-            // 
-            this.lblRol.Location = new System.Drawing.Point(310, 228);
-            this.lblRol.Name = "lblRol";
-            this.lblRol.Size = new System.Drawing.Size(90, 20);
-            this.lblRol.TabIndex = 7;
-            this.lblRol.Text = "Yetki (Rol):";
-            // 
-            // cmbRol
-            // 
-            this.cmbRol.FormattingEnabled = true;
-            this.cmbRol.Items.AddRange(new object[] {
-            "Mudur",
-            "Kasiyer",
-            "Cavus"});
-            this.cmbRol.Location = new System.Drawing.Point(405, 225);
-            this.cmbRol.Name = "cmbRol";
-            this.cmbRol.Size = new System.Drawing.Size(198, 24);
-            this.cmbRol.TabIndex = 8;
-            // 
-            // btnPersonelEkle
-            // 
-            this.btnPersonelEkle.Location = new System.Drawing.Point(15, 272);
-            this.btnPersonelEkle.Name = "btnPersonelEkle";
-            this.btnPersonelEkle.Size = new System.Drawing.Size(135, 35);
-            this.btnPersonelEkle.TabIndex = 9;
-            this.btnPersonelEkle.Text = "Personel Ekle";
-            this.btnPersonelEkle.UseVisualStyleBackColor = true;
-            // 
-            // btnPersonelGuncelle
-            // 
-            this.btnPersonelGuncelle.Location = new System.Drawing.Point(158, 272);
-            this.btnPersonelGuncelle.Name = "btnPersonelGuncelle";
-            this.btnPersonelGuncelle.Size = new System.Drawing.Size(155, 35);
-            this.btnPersonelGuncelle.TabIndex = 10;
-            this.btnPersonelGuncelle.Text = "Bilgi / Yetki Güncelle";
-            this.btnPersonelGuncelle.UseVisualStyleBackColor = true;
-            // 
-            // btnSifreYenile
-            // 
-            this.btnSifreYenile.Location = new System.Drawing.Point(321, 272);
-            this.btnSifreYenile.Name = "btnSifreYenile";
-            this.btnSifreYenile.Size = new System.Drawing.Size(130, 35);
-            this.btnSifreYenile.TabIndex = 11;
-            this.btnSifreYenile.Text = "Şifre Yenile";
-            this.btnSifreYenile.UseVisualStyleBackColor = true;
-            // 
-            // button4
-            // 
-            this.button4.Location = new System.Drawing.Point(526, 295);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(8, 8);
-            this.button4.TabIndex = 12;
-            this.button4.Text = "button4";
-            this.button4.UseVisualStyleBackColor = true;
-            // 
-            // btnPersonelSil
-            // 
-            this.btnPersonelSil.Location = new System.Drawing.Point(459, 272);
-            this.btnPersonelSil.Name = "btnPersonelSil";
-            this.btnPersonelSil.Size = new System.Drawing.Size(144, 35);
-            this.btnPersonelSil.TabIndex = 13;
-            this.btnPersonelSil.Text = "Personel Çıkar";
-            this.btnPersonelSil.UseVisualStyleBackColor = true;
+            this.dgvPersoneller.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvPersoneller_CellClick);
             // 
             // menuStrip1
             // 
             this.menuStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.stokGüncelleToolStripMenuItem,
-            this.personelToolStripMenuItem});
+            this.mnuStokGuncelle,
+            this.mnuPersonel});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
             this.menuStrip1.Size = new System.Drawing.Size(1472, 28);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
-            // stokGüncelleToolStripMenuItem
+            // mnuStokGuncelle
             // 
-            this.stokGüncelleToolStripMenuItem.Name = "stokGüncelleToolStripMenuItem";
-            this.stokGüncelleToolStripMenuItem.Size = new System.Drawing.Size(113, 24);
-            this.stokGüncelleToolStripMenuItem.Text = "Stok Güncelle";
+            this.mnuStokGuncelle.Name = "mnuStokGuncelle";
+            this.mnuStokGuncelle.Size = new System.Drawing.Size(113, 24);
+            this.mnuStokGuncelle.Text = "Stok Güncelle";
+            this.mnuStokGuncelle.Click += new System.EventHandler(this.mnuStokGuncelle_Click);
             // 
-            // personelToolStripMenuItem
+            // mnuPersonel
             // 
-            this.personelToolStripMenuItem.Name = "personelToolStripMenuItem";
-            this.personelToolStripMenuItem.Size = new System.Drawing.Size(78, 24);
-            this.personelToolStripMenuItem.Text = "Personel";
+            this.mnuPersonel.Name = "mnuPersonel";
+            this.mnuPersonel.Size = new System.Drawing.Size(78, 24);
+            this.mnuPersonel.Text = "Personel";
+            this.mnuPersonel.Click += new System.EventHandler(this.mnuPersonel_Click);
             // 
             // Form_YonetimPenceresi
             // 
@@ -367,7 +346,6 @@
             this.Name = "Form_YonetimPenceresi";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Yönetim Paneli";
-            this.contextMenuStrip1.ResumeLayout(false);
             this.panelStok.ResumeLayout(false);
             this.panelStok.PerformLayout();
             this.panelPersonel.ResumeLayout(false);
@@ -381,10 +359,6 @@
         }
 
         #endregion
-
-        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem mnuStokGuncelle;
-        private System.Windows.Forms.ToolStripMenuItem mnuPersonel;
         private System.Windows.Forms.Panel panelStok;
         private System.Windows.Forms.TextBox txtUrunAdi;
         private System.Windows.Forms.Label lblUrunAdi;
@@ -411,7 +385,7 @@
         private System.Windows.Forms.Button btnPersonelGuncelle;
         private System.Windows.Forms.Button btnPersonelEkle;
         private System.Windows.Forms.MenuStrip menuStrip1;
-        private System.Windows.Forms.ToolStripMenuItem stokGüncelleToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem personelToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem mnuStokGuncelle;
+        private System.Windows.Forms.ToolStripMenuItem mnuPersonel;
     }
 }
