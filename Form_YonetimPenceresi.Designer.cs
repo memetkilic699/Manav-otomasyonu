@@ -173,7 +173,7 @@
             this.panelPersonel.Controls.Add(this.txtAdSoyad);
             this.panelPersonel.Controls.Add(this.lblAdSoyad);
             this.panelPersonel.Controls.Add(this.dgvPersoneller);
-            this.panelPersonel.Location = new System.Drawing.Point(668, 97);
+            this.panelPersonel.Location = new System.Drawing.Point(15, 35);
             this.panelPersonel.Name = "panelPersonel";
             this.panelPersonel.Size = new System.Drawing.Size(620, 355);
             this.panelPersonel.TabIndex = 2;
@@ -315,21 +315,21 @@
             this.mnuPersonel});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1472, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(1472, 30);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
             // mnuStokGuncelle
             // 
             this.mnuStokGuncelle.Name = "mnuStokGuncelle";
-            this.mnuStokGuncelle.Size = new System.Drawing.Size(113, 24);
+            this.mnuStokGuncelle.Size = new System.Drawing.Size(113, 26);
             this.mnuStokGuncelle.Text = "Stok Güncelle";
             this.mnuStokGuncelle.Click += new System.EventHandler(this.mnuStokGuncelle_Click);
             // 
             // mnuPersonel
             // 
             this.mnuPersonel.Name = "mnuPersonel";
-            this.mnuPersonel.Size = new System.Drawing.Size(78, 24);
+            this.mnuPersonel.Size = new System.Drawing.Size(78, 26);
             this.mnuPersonel.Text = "Personel";
             this.mnuPersonel.Click += new System.EventHandler(this.mnuPersonel_Click);
             // 

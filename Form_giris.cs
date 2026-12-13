@@ -1,14 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using MySqlConnector;
+using System;
 using System.Windows.Forms;
-using MySqlConnector; // En üstteki using satırlarının arasına ekle
 
 namespace Manav_otomasyonu
 {
@@ -21,14 +13,15 @@ namespace Manav_otomasyonu
 
         private void Form_giriş_Load(object sender, EventArgs e)
         {
-
         }
 
         private void btn_giris_yap_Click(object sender, EventArgs e)
         {
+            // Kullanıcının girdiği kullanıcı adı ve şifreyi al
             string kullaniciAdi = txt_kullanici_adi.Text.Trim();
             string parola = txt_parola.Text;
 
+            // Boş alan kontrolü
             if (string.IsNullOrWhiteSpace(kullaniciAdi) || string.IsNullOrWhiteSpace(parola))
             {
                 MessageBox.Show("Kullanıcı adı ve parola boş bırakılamaz.", "Uyarı",
@@ -41,10 +34,14 @@ namespace Manav_otomasyonu
                 using (var conn = DbBaglanti.BaglantiAl())
                 {
                     conn.Open();
-                    string sql = @"SELECT personel_id, ad_soyad, gorev 
-                           FROM kullanicilar 
-                           WHERE kullanici_adi = @kadi AND sifre = @sifre 
-                           LIMIT 1";
+
+                    // 'personeller' tablosundaki gerçek sütun adları: id, ad_soyad, rol
+                    string sql = @"SELECT id, ad_soyad, rol
+                                   FROM personeller
+                                   WHERE kullanici_adi = @kadi
+                                     AND sifre = @sifre
+                                     AND aktif = 1
+                                   LIMIT 1";
 
                     using (var cmd = new MySqlCommand(sql, conn))
                     {
@@ -55,17 +52,27 @@ namespace Manav_otomasyonu
                         {
                             if (dr.Read())
                             {
-                                int personelId = Convert.ToInt32(dr["personel_id"]);
+                                int personelId = Convert.ToInt32(dr["id"]);
                                 string adSoyad = dr["ad_soyad"].ToString();
-                                string gorev = dr["gorev"].ToString(); // Mudur, Kasiyer, Cavus
+                                string rol = dr["rol"].ToString();
 
-                                MessageBox.Show($"Hoş geldiniz {adSoyad} ({gorev})", "Giriş Başarılı",
+                                MessageBox.Show($"Hoş geldiniz {adSoyad} ({rol})", "Giriş Başarılı",
                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                                // Şimdilik parametresiz Form_baslangic açmak istersen bu 3 satırı kullan:
-                                Satis_Ekrani form_Baslangic = new Satis_Ekrani();
                                 this.Hide();
-                                form_Baslangic.ShowDialog();
+
+                                // Yönetici ise yönetim ekranına, personel/kasiyer ise satış ekranına yönlendir
+                                if (rol.Equals("Yonetici", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    Form_YonetimPenceresi yonetimFormu = new Form_YonetimPenceresi();
+                                    yonetimFormu.ShowDialog();
+                                }
+                                else
+                                {
+                                    Satis_Ekrani satisFormu = new Satis_Ekrani();
+                                    satisFormu.ShowDialog();
+                                }
+
                                 this.Close();
                             }
                             else
