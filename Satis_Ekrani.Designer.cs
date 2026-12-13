@@ -43,6 +43,8 @@
             this.lblAraToplam = new System.Windows.Forms.Label();
             this.dgvSepet = new System.Windows.Forms.DataGridView();
             this.lblSepetBaslik = new System.Windows.Forms.Label();
+            this.btnOdemeNakit = new System.Windows.Forms.Button();
+            this.btnOdemeKart = new System.Windows.Forms.Button();
             this.panel_UrunSecimi.SuspendLayout();
             this.panel_Sepet.SuspendLayout();
             this.panel_FisOnizleme.SuspendLayout();
@@ -100,6 +102,8 @@
             // 
             // panel_Sepet
             // 
+            this.panel_Sepet.Controls.Add(this.btnOdemeKart);
+            this.panel_Sepet.Controls.Add(this.btnOdemeNakit);
             this.panel_Sepet.Controls.Add(this.panel_FisOnizleme);
             this.panel_Sepet.Controls.Add(this.btnSatisiTamamla);
             this.panel_Sepet.Controls.Add(this.lblGenelToplam);
@@ -216,6 +220,28 @@
             this.lblSepetBaslik.Text = "ALIŞVERİŞ SEPETİ";
             this.lblSepetBaslik.Click += new System.EventHandler(this.lblSepetBaslik_Click);
             // 
+            // btnOdemeNakit
+            // 
+            this.btnOdemeNakit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.btnOdemeNakit.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnOdemeNakit.Location = new System.Drawing.Point(460, 103);
+            this.btnOdemeNakit.Name = "btnOdemeNakit";
+            this.btnOdemeNakit.Size = new System.Drawing.Size(209, 60);
+            this.btnOdemeNakit.TabIndex = 5;
+            this.btnOdemeNakit.Text = "Nakit";
+            this.btnOdemeNakit.UseVisualStyleBackColor = false;
+            // 
+            // btnOdemeKart
+            // 
+            this.btnOdemeKart.BackColor = System.Drawing.Color.Blue;
+            this.btnOdemeKart.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnOdemeKart.Location = new System.Drawing.Point(460, 180);
+            this.btnOdemeKart.Name = "btnOdemeKart";
+            this.btnOdemeKart.Size = new System.Drawing.Size(209, 60);
+            this.btnOdemeKart.TabIndex = 5;
+            this.btnOdemeKart.Text = "Kart";
+            this.btnOdemeKart.UseVisualStyleBackColor = false;
+            // 
             // Satis_Ekrani
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -254,5 +280,7 @@
         private System.Windows.Forms.Panel panel_FisOnizleme;
         private System.Windows.Forms.Label lblFisBaslik;
         private System.Windows.Forms.RichTextBox rtbFisCiktisi;
+        private System.Windows.Forms.Button btnOdemeKart;
+        private System.Windows.Forms.Button btnOdemeNakit;
     }
 }

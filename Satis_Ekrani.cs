@@ -11,6 +11,7 @@ namespace Manav_otomasyonu
 {
     public partial class Satis_Ekrani : Form
     {
+        private string seciliOdemeTuru = "Nakit";
         // Satış işlemini yapan personelin kimlik ve ad soyad bilgisi
         private readonly int _personelId;
         private readonly string _personelAdSoyad;
@@ -439,6 +440,25 @@ namespace Manav_otomasyonu
             public string Birim { get; set; }
             public decimal Fiyat { get; set; }
             public decimal Stok { get; set; }
+        }
+        // Seçili ödeme türünü ("Nakit" veya "Kart") saklar ve buton renklerini günceller
+        private void OdemeTuruSec(string tur, Button nakitBtn, Button kartBtn)
+        {
+            seciliOdemeTuru = tur;
+
+            if (nakitBtn != null)
+            {
+                nakitBtn.BackColor = tur == "Nakit"
+                    ? Color.FromArgb(27, 94, 32)
+                    : Color.FromArgb(129, 199, 132);
+            }
+
+            if (kartBtn != null)
+            {
+                kartBtn.BackColor = tur == "Kart"
+                    ? Color.FromArgb(13, 71, 161)
+                    : Color.FromArgb(100, 181, 246);
+            }
         }
     }
 }
