@@ -460,5 +460,15 @@ namespace Manav_otomasyonu
                     : Color.FromArgb(100, 181, 246);
             }
         }
+
+        private void btnOdemeNakit_Click(object sender, EventArgs e)
+        {
+            OdemeTuruSec("Nakit", btnOdemeNakit, btnOdemeKart);
+        }
+
+        private void btnOdemeKart_Click(object sender, EventArgs e)
+        {
+            OdemeTuruSec("Kart", btnOdemeNakit, btnOdemeKart);
+        }
     }
 }

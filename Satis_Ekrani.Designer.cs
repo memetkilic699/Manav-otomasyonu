@@ -34,6 +34,8 @@
             this.btnKategoriSebze = new System.Windows.Forms.Button();
             this.btnKategoriMeyve = new System.Windows.Forms.Button();
             this.panel_Sepet = new System.Windows.Forms.Panel();
+            this.btnOdemeKart = new System.Windows.Forms.Button();
+            this.btnOdemeNakit = new System.Windows.Forms.Button();
             this.panel_FisOnizleme = new System.Windows.Forms.Panel();
             this.rtbFisCiktisi = new System.Windows.Forms.RichTextBox();
             this.lblFisBaslik = new System.Windows.Forms.Label();
@@ -43,8 +45,6 @@
             this.lblAraToplam = new System.Windows.Forms.Label();
             this.dgvSepet = new System.Windows.Forms.DataGridView();
             this.lblSepetBaslik = new System.Windows.Forms.Label();
-            this.btnOdemeNakit = new System.Windows.Forms.Button();
-            this.btnOdemeKart = new System.Windows.Forms.Button();
             this.panel_UrunSecimi.SuspendLayout();
             this.panel_Sepet.SuspendLayout();
             this.panel_FisOnizleme.SuspendLayout();
@@ -117,6 +117,30 @@
             this.panel_Sepet.Size = new System.Drawing.Size(1032, 673);
             this.panel_Sepet.TabIndex = 1;
             this.panel_Sepet.Paint += new System.Windows.Forms.PaintEventHandler(this.panel_sepet_Paint);
+            // 
+            // btnOdemeKart
+            // 
+            this.btnOdemeKart.BackColor = System.Drawing.Color.Blue;
+            this.btnOdemeKart.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnOdemeKart.Location = new System.Drawing.Point(460, 180);
+            this.btnOdemeKart.Name = "btnOdemeKart";
+            this.btnOdemeKart.Size = new System.Drawing.Size(209, 60);
+            this.btnOdemeKart.TabIndex = 5;
+            this.btnOdemeKart.Text = "Kart";
+            this.btnOdemeKart.UseVisualStyleBackColor = false;
+            this.btnOdemeKart.Click += new System.EventHandler(this.btnOdemeKart_Click);
+            // 
+            // btnOdemeNakit
+            // 
+            this.btnOdemeNakit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.btnOdemeNakit.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnOdemeNakit.Location = new System.Drawing.Point(460, 103);
+            this.btnOdemeNakit.Name = "btnOdemeNakit";
+            this.btnOdemeNakit.Size = new System.Drawing.Size(209, 60);
+            this.btnOdemeNakit.TabIndex = 5;
+            this.btnOdemeNakit.Text = "Nakit";
+            this.btnOdemeNakit.UseVisualStyleBackColor = false;
+            this.btnOdemeNakit.Click += new System.EventHandler(this.btnOdemeNakit_Click);
             // 
             // panel_FisOnizleme
             // 
@@ -219,28 +243,6 @@
             this.lblSepetBaslik.TabIndex = 0;
             this.lblSepetBaslik.Text = "ALIŞVERİŞ SEPETİ";
             this.lblSepetBaslik.Click += new System.EventHandler(this.lblSepetBaslik_Click);
-            // 
-            // btnOdemeNakit
-            // 
-            this.btnOdemeNakit.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
-            this.btnOdemeNakit.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnOdemeNakit.Location = new System.Drawing.Point(460, 103);
-            this.btnOdemeNakit.Name = "btnOdemeNakit";
-            this.btnOdemeNakit.Size = new System.Drawing.Size(209, 60);
-            this.btnOdemeNakit.TabIndex = 5;
-            this.btnOdemeNakit.Text = "Nakit";
-            this.btnOdemeNakit.UseVisualStyleBackColor = false;
-            // 
-            // btnOdemeKart
-            // 
-            this.btnOdemeKart.BackColor = System.Drawing.Color.Blue;
-            this.btnOdemeKart.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnOdemeKart.Location = new System.Drawing.Point(460, 180);
-            this.btnOdemeKart.Name = "btnOdemeKart";
-            this.btnOdemeKart.Size = new System.Drawing.Size(209, 60);
-            this.btnOdemeKart.TabIndex = 5;
-            this.btnOdemeKart.Text = "Kart";
-            this.btnOdemeKart.UseVisualStyleBackColor = false;
             // 
             // Satis_Ekrani
             // 
