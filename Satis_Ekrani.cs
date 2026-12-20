@@ -568,5 +568,34 @@ namespace Manav_otomasyonu
             public decimal Fiyat { get; set; }
             public decimal Stok { get; set; }
         }
+
+       
+            private void btnCikisYap_Click(object sender, EventArgs e)
+        {
+            DialogResult onay = MessageBox.Show(
+                $"{_personelAdSoyad} profilinden çıkış yapmak istiyor musunuz?",
+                "Çıkış Yap",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (onay != DialogResult.Yes)
+                return;
+
+            // Sepet ve geçici verileri sıfırla
+            sepetTablosu?.Rows.Clear();
+            sonFisMetni = string.Empty;
+            sonAlinanTutar = 0M;
+            sonParaUstu = 0M;
+            seciliOdemeTuru = "Nakit";
+
+            // Giriş ekranını yeniden aç ve mevcut satış ekranını kapat
+            Form_giris girisFormu = new Form_giris();
+            girisFormu.StartPosition = FormStartPosition.CenterScreen;
+            girisFormu.Show();
+
+            this.Hide();
+            this.Close();
+        }
+
     }
 }

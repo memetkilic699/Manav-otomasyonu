@@ -17,7 +17,8 @@ namespace Manav_otomasyonu
         public Form_YonetimPenceresi()
         {
             InitializeComponent();
-       
+            
+
             InitializeComponent();
 
             // --- BURAYA YAPIŞTIRACAKSIN ---

@@ -45,6 +45,7 @@
             this.lblAraToplam = new System.Windows.Forms.Label();
             this.dgvSepet = new System.Windows.Forms.DataGridView();
             this.lblSepetBaslik = new System.Windows.Forms.Label();
+            this.btnCikisYap = new System.Windows.Forms.Button();
             this.panel_UrunSecimi.SuspendLayout();
             this.panel_Sepet.SuspendLayout();
             this.panel_FisOnizleme.SuspendLayout();
@@ -102,6 +103,7 @@
             // 
             // panel_Sepet
             // 
+            this.panel_Sepet.Controls.Add(this.btnCikisYap);
             this.panel_Sepet.Controls.Add(this.btnOdemeKart);
             this.panel_Sepet.Controls.Add(this.btnOdemeNakit);
             this.panel_Sepet.Controls.Add(this.panel_FisOnizleme);
@@ -244,6 +246,21 @@
             this.lblSepetBaslik.Text = "ALIŞVERİŞ SEPETİ";
             this.lblSepetBaslik.Click += new System.EventHandler(this.lblSepetBaslik_Click);
             // 
+            // btnCikisYap
+            // 
+            this.btnCikisYap.BackColor = System.Drawing.Color.Red;
+            this.btnCikisYap.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCikisYap.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCikisYap.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btnCikisYap.ForeColor = System.Drawing.Color.White;
+            this.btnCikisYap.Location = new System.Drawing.Point(460, 260);
+            this.btnCikisYap.Name = "btnCikisYap";
+            this.btnCikisYap.Size = new System.Drawing.Size(209, 60);
+            this.btnCikisYap.TabIndex = 6;
+            this.btnCikisYap.Text = "Çıkış Yap";
+            this.btnCikisYap.UseVisualStyleBackColor = false;
+            this.btnCikisYap.Click += new System.EventHandler(this.btnCikisYap_Click);
+            // 
             // Satis_Ekrani
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -284,5 +301,6 @@
         private System.Windows.Forms.RichTextBox rtbFisCiktisi;
         private System.Windows.Forms.Button btnOdemeKart;
         private System.Windows.Forms.Button btnOdemeNakit;
+        private System.Windows.Forms.Button btnCikisYap;
     }
 }
