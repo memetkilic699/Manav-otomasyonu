@@ -90,12 +90,28 @@ namespace Manav_otomasyonu
             }
         }
 
+        // Kartları yenilerken eski Image nesnelerini temizler
+        private void KartlariTemizle()
+        {
+            foreach (Control ctrl in flowLayoutPanelUrunler.Controls)
+            {
+                if (ctrl is Button btn && btn.Image != null)
+                {
+                    Image eskiResim = btn.Image;
+                    btn.Image = null;
+                    eskiResim.Dispose();
+                }
+                ctrl.Dispose();
+            }
+            flowLayoutPanelUrunler.Controls.Clear();
+        }
+
         // MySQL 'urunler' tablosundan ürünleri çekip flowLayoutPanelUrunler içine kart butonları ekler
         private void UrunleriYukle(string kategoriFiltre = null)
         {
             if (flowLayoutPanelUrunler == null) return;
 
-            flowLayoutPanelUrunler.Controls.Clear();
+            KartlariTemizle();
 
             try
             {
@@ -103,7 +119,7 @@ namespace Manav_otomasyonu
                 {
                     baglanti.Open();
 
-                    string sql = "SELECT id, urun_adi, kategori, birim, fiyat, stok FROM urunler";
+                    string sql = "SELECT id, urun_adi, kategori, birim, fiyat, stok, resim_yolu FROM urunler";
                     if (!string.IsNullOrWhiteSpace(kategoriFiltre))
                     {
                         sql += " WHERE LOWER(kategori) = LOWER(@kategori)";
@@ -129,6 +145,7 @@ namespace Manav_otomasyonu
                                 string birim = dr["birim"].ToString();
                                 decimal fiyat = Convert.ToDecimal(dr["fiyat"]);
                                 decimal stok = Convert.ToDecimal(dr["stok"]);
+                                string resimYolu = dr["resim_yolu"] == DBNull.Value ? null : dr["resim_yolu"].ToString();
 
                                 Button btn = new Button
                                 {
@@ -149,7 +166,7 @@ namespace Manav_otomasyonu
                                     }
                                 };
 
-                                btn.Image = UrunResmiGetir(ad, kategori);
+                                btn.Image = UrunResmiGetir(ad, kategori, resimYolu);
                                 btn.Click += UrunButonu_Click;
                                 flowLayoutPanelUrunler.Controls.Add(btn);
                             }
@@ -177,22 +194,29 @@ namespace Manav_otomasyonu
             }
         }
 
-        // 'resimler' klasöründe ürün resmi varsa yükler; yoksa kategoriye göre renkli ikon üretir
-        private Image UrunResmiGetir(string urunAdi, string kategori)
+        // Önce veritabanındaki resim_yolu'nu, yoksa 'resimler' klasörünü kontrol eder; ikisi de yoksa rozet üretir
+        private Image UrunResmiGetir(string urunAdi, string kategori, string resimYolu)
         {
+            if (!string.IsNullOrWhiteSpace(resimYolu))
+            {
+                string tamYol = Path.IsPathRooted(resimYolu)
+                    ? resimYolu
+                    : Path.Combine(Application.StartupPath, resimYolu);
+
+                Image dbResim = DosyadanBoyutluResimYukle(tamYol);
+                if (dbResim != null)
+                    return dbResim;
+            }
+
             string klasor = Path.Combine(Application.StartupPath, "resimler");
-            string[] uzantilar = { ".png", ".jpg", ".jpeg", ".bmp" };
+            string[] uzantilar = { ".png", ".jpg", ".jpeg", ".bmp", ".webp" };
 
             foreach (string uzanti in uzantilar)
             {
                 string tamYol = Path.Combine(klasor, urunAdi + uzanti);
-                if (File.Exists(tamYol))
-                {
-                    using (Image imgTemp = Image.FromFile(tamYol))
-                    {
-                        return new Bitmap(imgTemp, new Size(68, 68));
-                    }
-                }
+                Image klasorResim = DosyadanBoyutluResimYukle(tamYol);
+                if (klasorResim != null)
+                    return klasorResim;
             }
 
             Bitmap bmp = new Bitmap(68, 68);
@@ -201,9 +225,9 @@ namespace Manav_otomasyonu
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
                 Color renk = Color.FromArgb(229, 57, 53);
 
-                if (kategori.Equals("Sebze", StringComparison.OrdinalIgnoreCase))
+                if (!string.IsNullOrEmpty(kategori) && kategori.Equals("Sebze", StringComparison.OrdinalIgnoreCase))
                     renk = Color.FromArgb(251, 140, 0);
-                else if (kategori.Equals("Yeşillik", StringComparison.OrdinalIgnoreCase))
+                else if (!string.IsNullOrEmpty(kategori) && kategori.Equals("Yeşillik", StringComparison.OrdinalIgnoreCase))
                     renk = Color.FromArgb(67, 160, 71);
 
                 g.Clear(Color.Transparent);
@@ -221,6 +245,40 @@ namespace Manav_otomasyonu
                 }
             }
             return bmp;
+        }
+
+        // Dosyayı kilitlemeden okuyup 68x68 kart boyutuna ölçekler
+        private Image DosyadanBoyutluResimYukle(string tamYol)
+        {
+            if (string.IsNullOrWhiteSpace(tamYol) || !File.Exists(tamYol))
+                return null;
+
+            try
+            {
+                using (FileStream fs = new FileStream(tamYol, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                using (Image imgTemp = Image.FromStream(fs))
+                {
+                    Bitmap hedef = new Bitmap(68, 68);
+                    using (Graphics g = Graphics.FromImage(hedef))
+                    {
+                        g.Clear(Color.White);
+                        g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+
+                        float oran = Math.Min(68f / imgTemp.Width, 68f / imgTemp.Height);
+                        int genislik = Math.Max(1, (int)(imgTemp.Width * oran));
+                        int yukseklik = Math.Max(1, (int)(imgTemp.Height * oran));
+                        int x = (68 - genislik) / 2;
+                        int y = (68 - yukseklik) / 2;
+
+                        g.DrawImage(imgTemp, x, y, genislik, yukseklik);
+                    }
+                    return hedef;
+                }
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         // Ürün kartına tıklandığında stok kontrolü yapıp sepete ekler
@@ -569,8 +627,7 @@ namespace Manav_otomasyonu
             public decimal Stok { get; set; }
         }
 
-       
-            private void btnCikisYap_Click(object sender, EventArgs e)
+        private void btnCikisYap_Click(object sender, EventArgs e)
         {
             DialogResult onay = MessageBox.Show(
                 $"{_personelAdSoyad} profilinden çıkış yapmak istiyor musunuz?",
@@ -596,6 +653,5 @@ namespace Manav_otomasyonu
             this.Hide();
             this.Close();
         }
-
     }
 }

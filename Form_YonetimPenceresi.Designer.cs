@@ -57,15 +57,23 @@
             this.mnuStokGuncelle = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPersonel = new System.Windows.Forms.ToolStripMenuItem();
             this.satışEkranıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.btnCikisYap = new System.Windows.Forms.Button();
+            this.btnResimSec = new System.Windows.Forms.Button();
+            this.pbUrunResim = new System.Windows.Forms.PictureBox();
+            this.lblResimYolu = new System.Windows.Forms.Label();
             this.panelStok.SuspendLayout();
             this.panelPersonel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).BeginInit();
             this.menuStrip1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).BeginInit();
             this.SuspendLayout();
             // 
             // panelStok
             // 
             this.panelStok.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelStok.Controls.Add(this.lblResimYolu);
+            this.panelStok.Controls.Add(this.pbUrunResim);
+            this.panelStok.Controls.Add(this.btnResimSec);
             this.panelStok.Controls.Add(this.btnUrunKaydet);
             this.panelStok.Controls.Add(this.txtStok);
             this.panelStok.Controls.Add(this.lblStok);
@@ -160,6 +168,7 @@
             // panelPersonel
             // 
             this.panelPersonel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelPersonel.Controls.Add(this.btnCikisYap);
             this.panelPersonel.Controls.Add(this.btnPersonelSil);
             this.panelPersonel.Controls.Add(this.button4);
             this.panelPersonel.Controls.Add(this.btnSifreYenile);
@@ -317,7 +326,7 @@
             this.satışEkranıToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1472, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(1472, 30);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -342,6 +351,48 @@
             this.satışEkranıToolStripMenuItem.Text = "Satış Ekranı";
             this.satışEkranıToolStripMenuItem.Click += new System.EventHandler(this.satışEkranıToolStripMenuItem_Click);
             // 
+            // btnCikisYap
+            // 
+            this.btnCikisYap.BackColor = System.Drawing.Color.Red;
+            this.btnCikisYap.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnCikisYap.Location = new System.Drawing.Point(205, 313);
+            this.btnCikisYap.Name = "btnCikisYap";
+            this.btnCikisYap.Size = new System.Drawing.Size(209, 28);
+            this.btnCikisYap.TabIndex = 14;
+            this.btnCikisYap.Text = "Çıkış Yap";
+            this.btnCikisYap.UseVisualStyleBackColor = false;
+            this.btnCikisYap.Click += new System.EventHandler(this.btnCikisYap_Click);
+            // 
+            // btnResimSec
+            // 
+            this.btnResimSec.Location = new System.Drawing.Point(400, 145);
+            this.btnResimSec.Name = "btnResimSec";
+            this.btnResimSec.Size = new System.Drawing.Size(96, 33);
+            this.btnResimSec.TabIndex = 9;
+            this.btnResimSec.Text = "Resim Seç";
+            this.btnResimSec.UseVisualStyleBackColor = true;
+            this.btnResimSec.Click += new System.EventHandler(this.btnResimSec_Click_1);
+            // 
+            // pbUrunResim
+            // 
+            this.pbUrunResim.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pbUrunResim.Location = new System.Drawing.Point(400, 37);
+            this.pbUrunResim.Name = "pbUrunResim";
+            this.pbUrunResim.Size = new System.Drawing.Size(96, 96);
+            this.pbUrunResim.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pbUrunResim.TabIndex = 10;
+            this.pbUrunResim.TabStop = false;
+            // 
+            // lblResimYolu
+            // 
+            this.lblResimYolu.AutoSize = true;
+            this.lblResimYolu.ForeColor = System.Drawing.Color.DimGray;
+            this.lblResimYolu.Location = new System.Drawing.Point(418, 190);
+            this.lblResimYolu.Name = "lblResimYolu";
+            this.lblResimYolu.Size = new System.Drawing.Size(67, 16);
+            this.lblResimYolu.TabIndex = 11;
+            this.lblResimYolu.Text = "Seçilmedi";
+            // 
             // Form_YonetimPenceresi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -362,6 +413,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).EndInit();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -397,5 +449,9 @@
         private System.Windows.Forms.ToolStripMenuItem mnuStokGuncelle;
         private System.Windows.Forms.ToolStripMenuItem mnuPersonel;
         private System.Windows.Forms.ToolStripMenuItem satışEkranıToolStripMenuItem;
+        private System.Windows.Forms.Button btnCikisYap;
+        private System.Windows.Forms.Label lblResimYolu;
+        private System.Windows.Forms.PictureBox pbUrunResim;
+        private System.Windows.Forms.Button btnResimSec;
     }
 }

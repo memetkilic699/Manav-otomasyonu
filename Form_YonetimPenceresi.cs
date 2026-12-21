@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,20 +15,28 @@ namespace Manav_otomasyonu
     public partial class Form_YonetimPenceresi : Form
     {
         private int seciliPersonelId = -1;
+        private string seciliResimKaynakYolu = null;
+
         public Form_YonetimPenceresi()
         {
             InitializeComponent();
-            
 
-            InitializeComponent();
+            // Açılışta Stok paneli açık gelsin, Personel paneli gizli dursun
+            panelStok.Visible = true;
+            panelPersonel.Visible = false;
+            panelStok.BringToFront();
 
-            // --- BURAYA YAPIŞTIRACAKSIN ---
-            panelStok.Visible = true;       // Açılışta Stok paneli açık gelsin
-            panelPersonel.Visible = false;  // Personel paneli gizli dursun
-            panelStok.BringToFront();       // Stok panelini öne getirir
-            // --- YAPIŞTIRMA BİTİŞİ ---
+            // Designer'da farklı bir Click olayı bağlıysa tek noktaya yönlendir
+            btnResimSec.Click -= btnResimSec_Click_1;
+            btnResimSec.Click -= btnResimSec_Click;
+            btnResimSec.Click += btnResimSec_Click;
         }
-        
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            PersonelleriListele();
+        }
 
         private void contextMenuStrip1_Opening(object sender, CancelEventArgs e)
         {
@@ -36,8 +45,7 @@ namespace Manav_otomasyonu
 
         private void lblUrunAdi_Click(object sender, EventArgs e)
         {
-           
-            
+
         }
 
         private void lblUrunAdi_Click_1(object sender, EventArgs e)
@@ -50,7 +58,7 @@ namespace Manav_otomasyonu
             panelPersonel.Visible = true;
             panelStok.Visible = false;
             panelPersonel.BringToFront();
-            
+            PersonelleriListele();
         }
 
         private void panelStok_Paint(object sender, PaintEventArgs e)
@@ -63,6 +71,47 @@ namespace Manav_otomasyonu
             panelStok.Visible = true;
             panelPersonel.Visible = false;
             panelStok.BringToFront();
+        }
+
+        private void btnResimSec_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog ofd = new OpenFileDialog())
+            {
+                ofd.Title = "Ürün Görseli Seç";
+                ofd.Filter = "Resim Dosyaları|*.jpg;*.jpeg;*.png;*.webp";
+
+                if (ofd.ShowDialog() != DialogResult.OK)
+                    return;
+
+                seciliResimKaynakYolu = ofd.FileName;
+                lblResimYolu.Text = Path.GetFileName(ofd.FileName);
+
+                using (var fs = new FileStream(ofd.FileName, FileMode.Open, FileAccess.Read))
+                using (var img = Image.FromStream(fs))
+                {
+                    pbUrunResim.Image?.Dispose();
+                    pbUrunResim.Image = new Bitmap(img);
+                }
+            }
+        }
+
+        private string ResimKlasoruneKopyala(string kaynakYolu, string urunAdi)
+        {
+            if (string.IsNullOrWhiteSpace(kaynakYolu) || !File.Exists(kaynakYolu))
+                return null;
+
+            string hedefKlasor = Path.Combine(Application.StartupPath, "urun_resimleri");
+            Directory.CreateDirectory(hedefKlasor);
+
+            string uzanti = Path.GetExtension(kaynakYolu).ToLowerInvariant();
+            string temizAd = string.Concat(urunAdi.ToLowerInvariant().Where(char.IsLetterOrDigit));
+            if (string.IsNullOrEmpty(temizAd)) temizAd = "urun";
+
+            string dosyaAdi = $"{temizAd}_{DateTime.Now:yyyyMMddHHmmss}{uzanti}";
+            string hedefYol = Path.Combine(hedefKlasor, dosyaAdi);
+
+            File.Copy(kaynakYolu, hedefYol, true);
+            return Path.Combine("urun_resimleri", dosyaAdi);
         }
 
         private void btnUrunKaydet_Click(object sender, EventArgs e)
@@ -82,6 +131,9 @@ namespace Manav_otomasyonu
 
             try
             {
+                string urunAdi = txtUrunAdi.Text.Trim();
+                string kaydedilenResimYolu = ResimKlasoruneKopyala(seciliResimKaynakYolu, urunAdi);
+
                 using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
                 {
                     baglanti.Open();
@@ -89,31 +141,39 @@ namespace Manav_otomasyonu
                     string kontrolSql = "SELECT COUNT(*) FROM urunler WHERE urun_adi = @ad";
                     using (MySqlCommand kontrolCmd = new MySqlCommand(kontrolSql, baglanti))
                     {
-                        kontrolCmd.Parameters.AddWithValue("@ad", txtUrunAdi.Text.Trim());
+                        kontrolCmd.Parameters.AddWithValue("@ad", urunAdi);
                         int varMi = Convert.ToInt32(kontrolCmd.ExecuteScalar());
 
                         if (varMi > 0)
                         {
-                            string guncelleSql = "UPDATE urunler SET kategori = @kat, fiyat = @fiyat, stok = stok + @stok WHERE urun_adi = @ad";
+                            string guncelleSql = @"UPDATE urunler
+                                                   SET kategori = @kat,
+                                                       fiyat = @fiyat,
+                                                       stok = stok + @stok,
+                                                       resim_yolu = COALESCE(@resim, resim_yolu)
+                                                   WHERE urun_adi = @ad";
                             using (MySqlCommand cmd = new MySqlCommand(guncelleSql, baglanti))
                             {
-                                cmd.Parameters.AddWithValue("@ad", txtUrunAdi.Text.Trim());
+                                cmd.Parameters.AddWithValue("@ad", urunAdi);
                                 cmd.Parameters.AddWithValue("@kat", cmbKategori.Text);
                                 cmd.Parameters.AddWithValue("@fiyat", fiyat);
                                 cmd.Parameters.AddWithValue("@stok", stokMiktari);
+                                cmd.Parameters.AddWithValue("@resim", (object)kaydedilenResimYolu ?? DBNull.Value);
                                 cmd.ExecuteNonQuery();
                             }
                             MessageBox.Show("Ürün stoğu ve fiyatı güncellendi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         else
                         {
-                            string ekleSql = "INSERT INTO urunler (urun_adi, kategori, fiyat, stok) VALUES (@ad, @kat, @fiyat, @stok)";
+                            string ekleSql = @"INSERT INTO urunler (urun_adi, kategori, fiyat, stok, resim_yolu)
+                                               VALUES (@ad, @kat, @fiyat, @stok, @resim)";
                             using (MySqlCommand cmd = new MySqlCommand(ekleSql, baglanti))
                             {
-                                cmd.Parameters.AddWithValue("@ad", txtUrunAdi.Text.Trim());
+                                cmd.Parameters.AddWithValue("@ad", urunAdi);
                                 cmd.Parameters.AddWithValue("@kat", cmbKategori.Text);
                                 cmd.Parameters.AddWithValue("@fiyat", fiyat);
                                 cmd.Parameters.AddWithValue("@stok", stokMiktari);
+                                cmd.Parameters.AddWithValue("@resim", (object)kaydedilenResimYolu ?? DBNull.Value);
                                 cmd.ExecuteNonQuery();
                             }
                             MessageBox.Show("Yeni ürün stoğa eklendi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -125,6 +185,11 @@ namespace Manav_otomasyonu
                 txtFiyat.Clear();
                 txtStok.Clear();
                 cmbKategori.SelectedIndex = -1;
+
+                seciliResimKaynakYolu = null;
+                pbUrunResim.Image?.Dispose();
+                pbUrunResim.Image = null;
+                lblResimYolu.Text = "Seçilmedi";
             }
             catch (Exception ex)
             {
@@ -135,9 +200,9 @@ namespace Manav_otomasyonu
         private void btnPersonelEkle_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtAdSoyad.Text) ||
-    string.IsNullOrWhiteSpace(txtKullaniciAdi.Text) ||
-    string.IsNullOrWhiteSpace(txtSifre.Text) ||
-    cmbRol.SelectedIndex == -1)
+                string.IsNullOrWhiteSpace(txtKullaniciAdi.Text) ||
+                string.IsNullOrWhiteSpace(txtSifre.Text) ||
+                cmbRol.SelectedIndex == -1)
             {
                 MessageBox.Show("Ad soyad, kullanıcı adı, şifre ve rol zorunludur.", "Eksik Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -168,14 +233,15 @@ namespace Manav_otomasyonu
                 MessageBox.Show("Personel eklenirken hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         // Formdaki giriş kutularını ve seçili personel kaydını sıfırlar
         private void PersonelAlanlariniTemizle()
         {
-            seciliPersonelId = -1;       // Seçili personel kaydı kalmadığını gösterir
-            txtAdSoyad.Clear();          // Ad Soyad kutusunu temizler
-            txtKullaniciAdi.Clear();     // Kullanıcı Adı kutusunu temizler
-            txtSifre.Clear();            // Şifre kutusunu temizler
-            cmbRol.SelectedIndex = -1;   // Rol/Yetki seçimini kaldırır
+            seciliPersonelId = -1;
+            txtAdSoyad.Clear();
+            txtKullaniciAdi.Clear();
+            txtSifre.Clear();
+            cmbRol.SelectedIndex = -1;
         }
 
         // Personel tablosundaki kayıtları çekip DataGridView tablosunda gösterir
@@ -183,15 +249,12 @@ namespace Manav_otomasyonu
         {
             try
             {
-                // DbBaglanti üzerinden MySQL bağlantısını alır ve açar
                 using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
                 {
                     baglanti.Open();
 
-                    // Tabloda göstermek için gerekli sütunları seçer
-                    string sql = "SELECT id, ad_soyad, kullanici_adi, rol FROM personeller";
+                    string sql = "SELECT id, ad_soyad, kullanici_adi, rol FROM personeller ORDER BY id DESC";
 
-                    // Sorgu sonucunu DataTable'a doldurup tabloya (dgvPersoneller) bağlar
                     using (MySqlDataAdapter da = new MySqlDataAdapter(sql, baglanti))
                     {
                         DataTable dt = new DataTable();
@@ -202,16 +265,13 @@ namespace Manav_otomasyonu
             }
             catch (Exception ex)
             {
-                // Hata oluşursa mesaj kutusunda gösterir
                 MessageBox.Show("Personeller listelenemedi: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-      
-            // Seçili personelin ad soyad, kullanıcı adı ve rol/yetki bilgisini günceller
-private void btnPersonelGuncelle_Click(object sender, EventArgs e)
+        // Seçili personelin ad soyad, kullanıcı adı ve rol/yetki bilgisini günceller
+        private void btnPersonelGuncelle_Click(object sender, EventArgs e)
         {
-            // Tablodan bir satır seçilmemişse kullanıcıyı uyarır
             if (seciliPersonelId <= 0)
             {
                 MessageBox.Show("Önce tablodan bir personel seç.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -220,7 +280,6 @@ private void btnPersonelGuncelle_Click(object sender, EventArgs e)
 
             try
             {
-                // MySQL bağlantısını açar ve seçili id'ye göre kayıt bilgilerini günceller
                 using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
                 {
                     baglanti.Open();
@@ -228,17 +287,17 @@ private void btnPersonelGuncelle_Click(object sender, EventArgs e)
 
                     using (MySqlCommand cmd = new MySqlCommand(sql, baglanti))
                     {
-                        cmd.Parameters.AddWithValue("@id", seciliPersonelId);                  // Güncellenecek personelin ID'si
-                        cmd.Parameters.AddWithValue("@adSoyad", txtAdSoyad.Text.Trim());       // Yeni ad soyad
-                        cmd.Parameters.AddWithValue("@kadi", txtKullaniciAdi.Text.Trim()); // Yeni kullanıcı adı
-                        cmd.Parameters.AddWithValue("@rol", cmbRol.Text);                   // Yeni yetki / rol
-                        cmd.ExecuteNonQuery();                                              // Güncelleme sorgusunu çalıştırır
+                        cmd.Parameters.AddWithValue("@id", seciliPersonelId);
+                        cmd.Parameters.AddWithValue("@adSoyad", txtAdSoyad.Text.Trim());
+                        cmd.Parameters.AddWithValue("@kadi", txtKullaniciAdi.Text.Trim());
+                        cmd.Parameters.AddWithValue("@rol", cmbRol.Text);
+                        cmd.ExecuteNonQuery();
                     }
                 }
 
                 MessageBox.Show("Personel bilgisi ve yetkisi güncellendi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                PersonelAlanlariniTemizle(); // Kutuları temizler ve seçimi sıfırlar
-                PersonelleriListele();        // Tabloyu güncel verilerle yeniler
+                PersonelAlanlariniTemizle();
+                PersonelleriListele();
             }
             catch (Exception ex)
             {
@@ -246,18 +305,15 @@ private void btnPersonelGuncelle_Click(object sender, EventArgs e)
             }
         }
 
-       
-            // Seçili personelin sadece şifresini yeni girilen değerle günceller
-private void btnSifreYenile_Click(object sender, EventArgs e)
+        // Seçili personelin sadece şifresini yeni girilen değerle günceller
+        private void btnSifreYenile_Click(object sender, EventArgs e)
         {
-            // Personel seçilmemişse işlemi durdurur
             if (seciliPersonelId <= 0)
             {
                 MessageBox.Show("Önce tablodan bir personel seç.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Yeni şifre yazılmadıysa uyarır
             if (string.IsNullOrWhiteSpace(txtSifre.Text))
             {
                 MessageBox.Show("Yeni şifreyi Şifre kutusuna yaz.", "Eksik Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -266,7 +322,6 @@ private void btnSifreYenile_Click(object sender, EventArgs e)
 
             try
             {
-                // Seçili personelin sifre sütununu günceller
                 using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
                 {
                     baglanti.Open();
@@ -274,14 +329,14 @@ private void btnSifreYenile_Click(object sender, EventArgs e)
 
                     using (MySqlCommand cmd = new MySqlCommand(sql, baglanti))
                     {
-                        cmd.Parameters.AddWithValue("@id", seciliPersonelId);             // Şifresi değişecek personel ID'si
-                        cmd.Parameters.AddWithValue("@sifre", txtSifre.Text.Trim()); // Yeni şifre
-                        cmd.ExecuteNonQuery();                                         // Sorguyu çalıştırır
+                        cmd.Parameters.AddWithValue("@id", seciliPersonelId);
+                        cmd.Parameters.AddWithValue("@sifre", txtSifre.Text.Trim());
+                        cmd.ExecuteNonQuery();
                     }
                 }
 
                 MessageBox.Show("Personel şifresi yenilendi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                txtSifre.Clear(); // Şifre kutusunu boşaltır
+                txtSifre.Clear();
             }
             catch (Exception ex)
             {
@@ -292,20 +347,17 @@ private void btnSifreYenile_Click(object sender, EventArgs e)
         // Onay aldıktan sonra seçili personeli veritabanından siler
         private void btnPersonelSil_Click(object sender, EventArgs e)
         {
-            // Personel seçilmemişse uyarır
             if (seciliPersonelId <= 0)
             {
                 MessageBox.Show("Önce tablodan bir personel seç.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            // Yanlışlıkla silmeyi önlemek için onay ister
             DialogResult onay = MessageBox.Show("Seçili personeli silmek istediğine emin misin?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (onay != DialogResult.Yes) return;
 
             try
             {
-                // Seçili id'ye ait kaydı personeller tablosundan siler
                 using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
                 {
                     baglanti.Open();
@@ -313,14 +365,14 @@ private void btnSifreYenile_Click(object sender, EventArgs e)
 
                     using (MySqlCommand cmd = new MySqlCommand(sql, baglanti))
                     {
-                        cmd.Parameters.AddWithValue("@id", seciliPersonelId); // Silinecek personel ID'si
-                        cmd.ExecuteNonQuery();                               // Silme sorgusunu çalıştırır
+                        cmd.Parameters.AddWithValue("@id", seciliPersonelId);
+                        cmd.ExecuteNonQuery();
                     }
                 }
 
                 MessageBox.Show("Personel kaydı silindi.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                PersonelAlanlariniTemizle(); // Kutuları ve seçimi sıfırlar
-                PersonelleriListele();        // Tabloyu günceller
+                PersonelAlanlariniTemizle();
+                PersonelleriListele();
             }
             catch (Exception ex)
             {
@@ -328,30 +380,28 @@ private void btnSifreYenile_Click(object sender, EventArgs e)
             }
         }
 
-       
-            // Tablodaki bir satıra tıklandığında personel bilgilerini kutulara doldurur ve ID'yi kaydeder
-private void dgvPersoneller_CellClick(object sender, DataGridViewCellEventArgs e)
+        // Tablodaki bir satıra tıklandığında personel bilgilerini kutulara doldurur ve ID'yi kaydeder
+        private void dgvPersoneller_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Başlık satırına (-1) veya boş satıra tıklanmadığından emin olur
             if (e.RowIndex >= 0 && dgvPersoneller.Rows[e.RowIndex].Cells["id"].Value != null)
             {
-                DataGridViewRow row = dgvPersoneller.Rows[e.RowIndex];                        // Tıklanan satır
-                seciliPersonelId = Convert.ToInt32(row.Cells["id"].Value);                   // Seçili personelin ID'si
-                txtAdSoyad.Text = row.Cells["ad_soyad"].Value?.ToString();                   // Ad Soyad kutusunu doldurur
-                txtKullaniciAdi.Text = row.Cells["kullanici_adi"].Value?.ToString();         // Kullanıcı Adı kutusunu doldurur
-                cmbRol.Text = row.Cells["rol"].Value?.ToString();                            // Rol kutusunu seçili yapar
-                txtSifre.Clear();                                                              // Yeni şifre girilecekse kutuyu boşaltır
+                DataGridViewRow row = dgvPersoneller.Rows[e.RowIndex];
+                seciliPersonelId = Convert.ToInt32(row.Cells["id"].Value);
+                txtAdSoyad.Text = row.Cells["ad_soyad"].Value?.ToString();
+                txtKullaniciAdi.Text = row.Cells["kullanici_adi"].Value?.ToString();
+                cmbRol.Text = row.Cells["rol"].Value?.ToString();
+                txtSifre.Clear();
             }
         }
 
-       
-            private void mnuSatisEkrani_Click(object sender, EventArgs e)
+        private void mnuSatisEkrani_Click(object sender, EventArgs e)
         {
             this.Hide();
             Satis_Ekrani satisFormu = new Satis_Ekrani();
             satisFormu.ShowDialog();
-            this.Show(); // Satış ekranı kapanınca yönetim ekranına geri dönsün
+            this.Show();
         }
+
         private void satışEkranıToolStripMenuItem_Click(object sender, EventArgs e)
         {
             this.Hide();
@@ -359,8 +409,34 @@ private void dgvPersoneller_CellClick(object sender, DataGridViewCellEventArgs e
             satisFormu.ShowDialog();
             this.Show();
         }
+
+        private void btnCikisYap_Click(object sender, EventArgs e)
+        {
+            DialogResult onay = MessageBox.Show(
+                "Yönetim panelinden çıkış yapmak istiyor musunuz?",
+                "Çıkış Yap",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (onay != DialogResult.Yes)
+                return;
+
+            // Geçici form/seçim verilerini temizle
+            PersonelAlanlariniTemizle();
+            dgvPersoneller.DataSource = null;
+
+            // Giriş ekranını aç ve mevcut yönetim penceresini kapat
+            Form_giris girisFormu = new Form_giris();
+            girisFormu.StartPosition = FormStartPosition.CenterScreen;
+            girisFormu.Show();
+
+            this.Hide();
+            this.Close();
+        }
+
+        private void btnResimSec_Click_1(object sender, EventArgs e)
+        {
+            btnResimSec_Click(sender, e);
+        }
     }
-    }
-    
-    
-    
+}

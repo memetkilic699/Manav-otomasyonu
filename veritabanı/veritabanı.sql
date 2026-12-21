@@ -8,6 +8,7 @@
 -- PHP Sürümü: 8.3.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET FOREIGN_KEY_CHECKS = 0;
 START TRANSACTION;
 SET time_zone = "+00:00";
 
@@ -98,6 +99,8 @@ CREATE TABLE IF NOT EXISTS `satislar` (
   `personel_id` int DEFAULT NULL,
   `toplam_tutar` decimal(10,2) NOT NULL DEFAULT '0.00',
   `odeme_turu` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Nakit',
+  `alinan_tutar` decimal(10,2) DEFAULT NULL,
+  `para_ustu` decimal(10,2) DEFAULT NULL,
   `satis_tarihi` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_satislar_personel` (`personel_id`)
@@ -107,13 +110,13 @@ CREATE TABLE IF NOT EXISTS `satislar` (
 -- Tablo döküm verisi `satislar`
 --
 
-INSERT INTO `satislar` (`id`, `personel_id`, `toplam_tutar`, `odeme_turu`, `satis_tarihi`) VALUES
-(1, 1, 142.56, 'Nakit', '2026-12-13 17:47:01'),
-(2, 1, 105.84, 'Nakit', '2026-12-13 17:48:15'),
-(3, 1, 105.84, 'Nakit', '2026-12-13 18:07:52'),
-(4, 1, 104.76, 'Nakit', '2026-12-13 18:08:44'),
-(5, 1, 142.56, 'Nakit', '2026-12-13 18:27:27'),
-(6, 1, 104.76, 'Nakit', '2026-12-13 18:55:46');
+INSERT INTO `satislar` (`id`, `personel_id`, `toplam_tutar`, `odeme_turu`, `alinan_tutar`, `para_ustu`, `satis_tarihi`) VALUES
+(1, 1, 142.56, 'Nakit', NULL, NULL, '2026-12-13 17:47:01'),
+(2, 1, 105.84, 'Nakit', NULL, NULL, '2026-12-13 17:48:15'),
+(3, 1, 105.84, 'Nakit', NULL, NULL, '2026-12-13 18:07:52'),
+(4, 1, 104.76, 'Nakit', NULL, NULL, '2026-12-13 18:08:44'),
+(5, 1, 142.56, 'Nakit', NULL, NULL, '2026-12-13 18:27:27'),
+(6, 1, 104.76, 'Nakit', NULL, NULL, '2026-12-13 18:55:46');
 
 -- --------------------------------------------------------
 
@@ -174,6 +177,7 @@ CREATE TABLE IF NOT EXISTS `urunler` (
   `birim` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Kg',
   `fiyat` decimal(10,2) NOT NULL DEFAULT '0.00',
   `stok` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `resim_yolu` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_urun_adi` (`urun_adi`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -182,12 +186,12 @@ CREATE TABLE IF NOT EXISTS `urunler` (
 -- Tablo döküm verisi `urunler`
 --
 
-INSERT INTO `urunler` (`id`, `urun_adi`, `kategori`, `birim`, `fiyat`, `stok`) VALUES
-(1, 'Domates', 'Sebze', 'Kg', 35.00, 48.00),
-(2, 'Salatalik', 'Sebze', 'Kg', 30.00, 34.00),
-(3, 'Elma', 'Meyve', 'Kg', 33.00, 1440.00),
-(4, 'Muz', 'Meyve', 'Kg', 34.00, 1915.00),
-(5, 'maydonoz', 'Yeşillik', 'Kg', 34.00, 121.00);
+INSERT INTO `urunler` (`id`, `urun_adi`, `kategori`, `birim`, `fiyat`, `stok`, `resim_yolu`) VALUES
+(1, 'Domates', 'Sebze', 'Kg', 35.00, 48.00, NULL),
+(2, 'Salatalik', 'Sebze', 'Kg', 30.00, 34.00, NULL),
+(3, 'Elma', 'Meyve', 'Kg', 33.00, 1440.00, NULL),
+(4, 'Muz', 'Meyve', 'Kg', 34.00, 1915.00, NULL),
+(5, 'maydonoz', 'Yeşillik', 'Kg', 34.00, 121.00, NULL);
 
 --
 -- Dökümü yapılmış tablolar için kısıtlamalar
@@ -206,12 +210,8 @@ ALTER TABLE `satis_detay`
   ADD CONSTRAINT `fk_detay_satis` FOREIGN KEY (`satis_id`) REFERENCES `satislar` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_detay_urun` FOREIGN KEY (`urun_id`) REFERENCES `urunler` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
--- İsteğe bağlı: satislar tablosuna alınan tutar ve para üstü sütunu eklemek istersen açabilirsin:
--- ALTER TABLE `satislar`
---   ADD COLUMN `alinan_tutar` decimal(10,2) DEFAULT NULL AFTER `odeme_turu`,
---   ADD COLUMN `para_ustu` decimal(10,2) DEFAULT NULL AFTER `alinan_tutar`;
-
 COMMIT;
+SET FOREIGN_KEY_CHECKS = 1;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
