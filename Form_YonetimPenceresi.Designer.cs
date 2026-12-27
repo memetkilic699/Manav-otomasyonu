@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.panelStok = new System.Windows.Forms.Panel();
+            this.btn_urun_kaldir = new System.Windows.Forms.Button();
             this.lblResimYolu = new System.Windows.Forms.Label();
             this.pbUrunResim = new System.Windows.Forms.PictureBox();
             this.btnResimSec = new System.Windows.Forms.Button();
@@ -61,12 +62,24 @@
             this.mnuStokGuncelle = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPersonel = new System.Windows.Forms.ToolStripMenuItem();
             this.satışEkranıToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.btn_urun_kaldir = new System.Windows.Forms.Button();
+            this.mnuSatisGecmisi = new System.Windows.Forms.ToolStripMenuItem();
+            this.panelSatisGecmisi = new System.Windows.Forms.Panel();
+            this.lblGunlukOzetBaslik = new System.Windows.Forms.Label();
+            this.dgvGunlukOzet = new System.Windows.Forms.DataGridView();
+            this.lblSatisGecmisiBaslik = new System.Windows.Forms.Label();
+            this.lblGunlukToplam = new System.Windows.Forms.Label();
+            this.dgvSatisGecmisi = new System.Windows.Forms.DataGridView();
+            this.lblStokTakipBaslik = new System.Windows.Forms.Label();
+            this.dgvStokTakip = new System.Windows.Forms.DataGridView();
             this.panelStok.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbUrunResim)).BeginInit();
             this.panelPersonel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).BeginInit();
             this.menuStrip1.SuspendLayout();
+            this.panelSatisGecmisi.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGunlukOzet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSatisGecmisi)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStokTakip)).BeginInit();
             this.SuspendLayout();
             // 
             // panelStok
@@ -90,6 +103,18 @@
             this.panelStok.Size = new System.Drawing.Size(620, 355);
             this.panelStok.TabIndex = 1;
             this.panelStok.Paint += new System.Windows.Forms.PaintEventHandler(this.panelStok_Paint);
+            // 
+            // btn_urun_kaldir
+            // 
+            this.btn_urun_kaldir.BackColor = System.Drawing.Color.Red;
+            this.btn_urun_kaldir.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.btn_urun_kaldir.Location = new System.Drawing.Point(115, 248);
+            this.btn_urun_kaldir.Name = "btn_urun_kaldir";
+            this.btn_urun_kaldir.Size = new System.Drawing.Size(220, 38);
+            this.btn_urun_kaldir.TabIndex = 12;
+            this.btn_urun_kaldir.Text = "Ürün Kaldır";
+            this.btn_urun_kaldir.UseVisualStyleBackColor = false;
+            this.btn_urun_kaldir.Click += new System.EventHandler(this.btn_urun_kaldir_Click);
             // 
             // lblResimYolu
             // 
@@ -369,10 +394,11 @@
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuStokGuncelle,
             this.mnuPersonel,
-            this.satışEkranıToolStripMenuItem});
+            this.satışEkranıToolStripMenuItem,
+            this.mnuSatisGecmisi});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1472, 30);
+            this.menuStrip1.Size = new System.Drawing.Size(1472, 28);
             this.menuStrip1.TabIndex = 3;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -397,23 +423,94 @@
             this.satışEkranıToolStripMenuItem.Text = "Satış Ekranı";
             this.satışEkranıToolStripMenuItem.Click += new System.EventHandler(this.satışEkranıToolStripMenuItem_Click);
             // 
-            // btn_urun_kaldir
+            // mnuSatisGecmisi
             // 
-            this.btn_urun_kaldir.BackColor = System.Drawing.Color.Red;
-            this.btn_urun_kaldir.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
-            this.btn_urun_kaldir.Location = new System.Drawing.Point(115, 248);
-            this.btn_urun_kaldir.Name = "btn_urun_kaldir";
-            this.btn_urun_kaldir.Size = new System.Drawing.Size(220, 38);
-            this.btn_urun_kaldir.TabIndex = 12;
-            this.btn_urun_kaldir.Text = "Ürün Kaldır";
-            this.btn_urun_kaldir.UseVisualStyleBackColor = false;
-            this.btn_urun_kaldir.Click += new System.EventHandler(this.btn_urun_kaldir_Click);
+            this.mnuSatisGecmisi.Name = "mnuSatisGecmisi";
+            this.mnuSatisGecmisi.Size = new System.Drawing.Size(110, 24);
+            this.mnuSatisGecmisi.Text = "Satış Geçmişi";
+            // 
+            // panelSatisGecmisi
+            // 
+            this.panelSatisGecmisi.Controls.Add(this.dgvStokTakip);
+            this.panelSatisGecmisi.Controls.Add(this.lblStokTakipBaslik);
+            this.panelSatisGecmisi.Controls.Add(this.dgvSatisGecmisi);
+            this.panelSatisGecmisi.Controls.Add(this.lblGunlukToplam);
+            this.panelSatisGecmisi.Controls.Add(this.lblSatisGecmisiBaslik);
+            this.panelSatisGecmisi.Controls.Add(this.dgvGunlukOzet);
+            this.panelSatisGecmisi.Controls.Add(this.lblGunlukOzetBaslik);
+            this.panelSatisGecmisi.Location = new System.Drawing.Point(655, 35);
+            this.panelSatisGecmisi.Name = "panelSatisGecmisi";
+            this.panelSatisGecmisi.Size = new System.Drawing.Size(817, 540);
+            this.panelSatisGecmisi.TabIndex = 4;
+            // 
+            // lblGunlukOzetBaslik
+            // 
+            this.lblGunlukOzetBaslik.Location = new System.Drawing.Point(16, 12);
+            this.lblGunlukOzetBaslik.Name = "lblGunlukOzetBaslik";
+            this.lblGunlukOzetBaslik.Size = new System.Drawing.Size(280, 22);
+            this.lblGunlukOzetBaslik.TabIndex = 0;
+            this.lblGunlukOzetBaslik.Text = "Günlük Personel Satış Özeti";
+            // 
+            // dgvGunlukOzet
+            // 
+            this.dgvGunlukOzet.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvGunlukOzet.Location = new System.Drawing.Point(16, 38);
+            this.dgvGunlukOzet.Name = "dgvGunlukOzet";
+            this.dgvGunlukOzet.RowHeadersWidth = 51;
+            this.dgvGunlukOzet.RowTemplate.Height = 24;
+            this.dgvGunlukOzet.Size = new System.Drawing.Size(400, 205);
+            this.dgvGunlukOzet.TabIndex = 1;
+            // 
+            // lblSatisGecmisiBaslik
+            // 
+            this.lblSatisGecmisiBaslik.Location = new System.Drawing.Point(16, 255);
+            this.lblSatisGecmisiBaslik.Name = "lblSatisGecmisiBaslik";
+            this.lblSatisGecmisiBaslik.Size = new System.Drawing.Size(190, 22);
+            this.lblSatisGecmisiBaslik.TabIndex = 5;
+            this.lblSatisGecmisiBaslik.Text = "Satış Geçmişi (Fişler)";
+            // 
+            // lblGunlukToplam
+            // 
+            this.lblGunlukToplam.Location = new System.Drawing.Point(212, 255);
+            this.lblGunlukToplam.Name = "lblGunlukToplam";
+            this.lblGunlukToplam.Size = new System.Drawing.Size(204, 22);
+            this.lblGunlukToplam.TabIndex = 6;
+            this.lblGunlukToplam.Text = "Bugünkü Toplam Ciro: 0,00 ₺";
+            // 
+            // dgvSatisGecmisi
+            // 
+            this.dgvSatisGecmisi.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSatisGecmisi.Location = new System.Drawing.Point(16, 281);
+            this.dgvSatisGecmisi.Name = "dgvSatisGecmisi";
+            this.dgvSatisGecmisi.RowHeadersWidth = 51;
+            this.dgvSatisGecmisi.RowTemplate.Height = 24;
+            this.dgvSatisGecmisi.Size = new System.Drawing.Size(400, 243);
+            this.dgvSatisGecmisi.TabIndex = 7;
+            // 
+            // lblStokTakipBaslik
+            // 
+            this.lblStokTakipBaslik.Location = new System.Drawing.Point(432, 12);
+            this.lblStokTakipBaslik.Name = "lblStokTakipBaslik";
+            this.lblStokTakipBaslik.Size = new System.Drawing.Size(280, 22);
+            this.lblStokTakipBaslik.TabIndex = 8;
+            this.lblStokTakipBaslik.Text = "Kalan Stok Takibi";
+            // 
+            // dgvStokTakip
+            // 
+            this.dgvStokTakip.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvStokTakip.Location = new System.Drawing.Point(432, 38);
+            this.dgvStokTakip.Name = "dgvStokTakip";
+            this.dgvStokTakip.RowHeadersWidth = 51;
+            this.dgvStokTakip.RowTemplate.Height = 24;
+            this.dgvStokTakip.Size = new System.Drawing.Size(369, 486);
+            this.dgvStokTakip.TabIndex = 9;
             // 
             // Form_YonetimPenceresi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1472, 587);
+            this.Controls.Add(this.panelSatisGecmisi);
             this.Controls.Add(this.menuStrip1);
             this.Controls.Add(this.panelPersonel);
             this.Controls.Add(this.panelStok);
@@ -430,6 +527,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersoneller)).EndInit();
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.panelSatisGecmisi.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvGunlukOzet)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSatisGecmisi)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStokTakip)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -470,5 +571,14 @@
         private System.Windows.Forms.PictureBox pbUrunResim;
         private System.Windows.Forms.Button btnResimSec;
         private System.Windows.Forms.Button btn_urun_kaldir;
+        private System.Windows.Forms.ToolStripMenuItem mnuSatisGecmisi;
+        private System.Windows.Forms.Panel panelSatisGecmisi;
+        private System.Windows.Forms.Label lblGunlukOzetBaslik;
+        private System.Windows.Forms.DataGridView dgvGunlukOzet;
+        private System.Windows.Forms.Label lblGunlukToplam;
+        private System.Windows.Forms.Label lblSatisGecmisiBaslik;
+        private System.Windows.Forms.DataGridView dgvStokTakip;
+        private System.Windows.Forms.Label lblStokTakipBaslik;
+        private System.Windows.Forms.DataGridView dgvSatisGecmisi;
     }
 }
