@@ -61,8 +61,8 @@ namespace Manav_otomasyonu
 
                                 this.Hide();
 
-                                // Yönetici ise yönetim ekranına, personel/kasiyer ise satış ekranına yönlendir
-                                if (rol.Equals("Yonetici", StringComparison.OrdinalIgnoreCase))
+                                // Mudur, Yonetici (ve Türkçe karşılıkları) veya admin ise yönetim ekranına yönlendir
+                                if (YonetimYetkisiVarMi(rol, kullaniciAdi))
                                 {
                                     Form_YonetimPenceresi yonetimFormu = new Form_YonetimPenceresi();
                                     yonetimFormu.ShowDialog();
@@ -89,6 +89,18 @@ namespace Manav_otomasyonu
                 MessageBox.Show("Veritabanı bağlantı hatası: " + ex.Message, "Hata",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private bool YonetimYetkisiVarMi(string rol, string kullaniciAdi)
+        {
+            string r = (rol ?? "").Trim().ToLowerInvariant();
+            string kadi = (kullaniciAdi ?? "").Trim().ToLowerInvariant();
+
+            return r == "mudur"
+                || r == "müdür"
+                || r == "yonetici"
+                || r == "yönetici"
+                || kadi == "admin";
         }
     }
 }

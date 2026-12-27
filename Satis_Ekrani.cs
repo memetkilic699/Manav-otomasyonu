@@ -66,7 +66,10 @@ namespace Manav_otomasyonu
                 btnKategoriYesillik.Click += (s, e) => UrunleriYukle("Yeşillik");
 
             if (btnSatisiTamamla != null)
+            {
+                btnSatisiTamamla.Click -= BtnSatisiTamamla_Click;
                 btnSatisiTamamla.Click += BtnSatisiTamamla_Click;
+            }
         }
 
         // Sepet tablosunu oluşturup dgvSepet'e bağlar
@@ -93,6 +96,8 @@ namespace Manav_otomasyonu
         // Kartları yenilerken eski Image nesnelerini temizler
         private void KartlariTemizle()
         {
+            if (flowLayoutPanelUrunler == null) return;
+
             foreach (Control ctrl in flowLayoutPanelUrunler.Controls)
             {
                 if (ctrl is Button btn && btn.Image != null)
@@ -360,7 +365,6 @@ namespace Manav_otomasyonu
             sonAlinanTutar = genelToplam;
             sonParaUstu = 0M;
 
-            // Nakit seçiliyse alınan nakit tutarı sorulur ve para üstü gösterilir
             if (seciliOdemeTuru == "Nakit")
             {
                 if (!NakitOdemeBilgisiAl(genelToplam, out sonAlinanTutar, out sonParaUstu))
@@ -426,7 +430,7 @@ namespace Manav_otomasyonu
                     }
                 }
 
-                // Ödeme türü ve nakit detaylarını içeren fiş metnini üretip ekranda gösterir ve yazdırır
+                // Önizleme penceresi açmadan fişi sağdaki panele yazdırır
                 sonFisMetni = FisMetniOlustur(satisId, araToplam, kdvTutar, genelToplam,
                     seciliOdemeTuru, sonAlinanTutar, sonParaUstu);
                 if (rtbFisCiktisi != null) rtbFisCiktisi.Text = sonFisMetni;
@@ -533,13 +537,11 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Nakit butonuna tıklandığında ödeme türünü Nakit olarak seçer
         private void btnOdemeNakit_Click(object sender, EventArgs e)
         {
             OdemeTuruSec("Nakit", btnOdemeNakit, btnOdemeKart);
         }
 
-        // Kart butonuna tıklandığında ödeme türünü Kart olarak seçer
         private void btnOdemeKart_Click(object sender, EventArgs e)
         {
             OdemeTuruSec("Kart", btnOdemeNakit, btnOdemeKart);
@@ -587,28 +589,13 @@ namespace Manav_otomasyonu
             return sb.ToString();
         }
 
-        // Fişi önizleme penceresinde açar
+        // Baskı önizleme penceresi açmadan işlemi tamamlar
         private void FisiYazdir()
         {
-            PrintDocument pd = new PrintDocument();
-            pd.PrintPage += (s, ev) =>
-            {
-                using (Font yaziTipi = new Font("Consolas", 10))
-                {
-                    ev.Graphics.DrawString(sonFisMetni, yaziTipi, Brushes.Black, 10, 10);
-                }
-            };
-
-            using (PrintPreviewDialog onizleme = new PrintPreviewDialog())
-            {
-                onizleme.Document = pd;
-                onizleme.Width = 500;
-                onizleme.Height = 650;
-                onizleme.ShowDialog();
-            }
+            if (string.IsNullOrWhiteSpace(sonFisMetni))
+                return;
         }
 
-        // Designer'da bağlı boş olay metotları
         private void panel_sepet_Paint(object sender, PaintEventArgs e)
         {
         }
@@ -617,7 +604,6 @@ namespace Manav_otomasyonu
         {
         }
 
-        // Ürün butonunun Tag alanında ürün bilgilerini tutan sınıf
         private class UrunKartVerisi
         {
             public int Id { get; set; }
@@ -638,14 +624,12 @@ namespace Manav_otomasyonu
             if (onay != DialogResult.Yes)
                 return;
 
-            // Sepet ve geçici verileri sıfırla
             sepetTablosu?.Rows.Clear();
             sonFisMetni = string.Empty;
             sonAlinanTutar = 0M;
             sonParaUstu = 0M;
             seciliOdemeTuru = "Nakit";
 
-            // Giriş ekranını yeniden aç ve mevcut satış ekranını kapat
             Form_giris girisFormu = new Form_giris();
             girisFormu.StartPosition = FormStartPosition.CenterScreen;
             girisFormu.Show();

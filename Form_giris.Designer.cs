@@ -38,21 +38,24 @@
             // 
             // lbl_kullanici_adi
             // 
-            this.lbl_kullanici_adi.AutoSize = true;
-            this.lbl_kullanici_adi.Location = new System.Drawing.Point(46, 51);
+            this.lbl_kullanici_adi.BackColor = System.Drawing.Color.Navy;
+            this.lbl_kullanici_adi.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_kullanici_adi.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.lbl_kullanici_adi.Location = new System.Drawing.Point(46, 48);
             this.lbl_kullanici_adi.Name = "lbl_kullanici_adi";
-            this.lbl_kullanici_adi.Size = new System.Drawing.Size(85, 16);
+            this.lbl_kullanici_adi.Size = new System.Drawing.Size(85, 22);
             this.lbl_kullanici_adi.TabIndex = 0;
             this.lbl_kullanici_adi.Text = "Kullanıcı Adı :";
             // 
             // lbl_parola
             // 
-            this.lbl_parola.AutoSize = true;
-            this.lbl_parola.Location = new System.Drawing.Point(78, 89);
+            this.lbl_parola.BackColor = System.Drawing.Color.Yellow;
+            this.lbl_parola.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(162)));
+            this.lbl_parola.Location = new System.Drawing.Point(46, 89);
             this.lbl_parola.Name = "lbl_parola";
-            this.lbl_parola.Size = new System.Drawing.Size(53, 16);
+            this.lbl_parola.Size = new System.Drawing.Size(85, 16);
             this.lbl_parola.TabIndex = 0;
-            this.lbl_parola.Text = "Parola :";
+            this.lbl_parola.Text = "   Parola:";
             // 
             // txt_kullanici_adi
             // 
@@ -71,22 +74,26 @@
             // 
             // btn_vazgec
             // 
+            this.btn_vazgec.BackColor = System.Drawing.Color.Red;
             this.btn_vazgec.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btn_vazgec.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btn_vazgec.Location = new System.Drawing.Point(186, 132);
             this.btn_vazgec.Name = "btn_vazgec";
             this.btn_vazgec.Size = new System.Drawing.Size(82, 39);
             this.btn_vazgec.TabIndex = 3;
             this.btn_vazgec.Text = "Vazgeç";
-            this.btn_vazgec.UseVisualStyleBackColor = true;
+            this.btn_vazgec.UseVisualStyleBackColor = false;
             // 
             // btn_giris_yap
             // 
+            this.btn_giris_yap.BackColor = System.Drawing.Color.Lime;
+            this.btn_giris_yap.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.btn_giris_yap.Location = new System.Drawing.Point(274, 132);
             this.btn_giris_yap.Name = "btn_giris_yap";
             this.btn_giris_yap.Size = new System.Drawing.Size(82, 39);
             this.btn_giris_yap.TabIndex = 2;
             this.btn_giris_yap.Text = "Giriş Yap";
-            this.btn_giris_yap.UseVisualStyleBackColor = true;
+            this.btn_giris_yap.UseVisualStyleBackColor = false;
             this.btn_giris_yap.Click += new System.EventHandler(this.btn_giris_yap_Click);
             // 
             // Form_giris
@@ -94,6 +101,7 @@
             this.AcceptButton = this.btn_giris_yap;
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.LightGray;
             this.CancelButton = this.btn_vazgec;
             this.ClientSize = new System.Drawing.Size(368, 183);
             this.Controls.Add(this.btn_giris_yap);

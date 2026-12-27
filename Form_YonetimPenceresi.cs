@@ -114,6 +114,19 @@ namespace Manav_otomasyonu
             return Path.Combine("urun_resimleri", dosyaAdi);
         }
 
+        private void StokAlanlariniTemizle()
+        {
+            txtUrunAdi.Clear();
+            txtFiyat.Clear();
+            txtStok.Clear();
+            cmbKategori.SelectedIndex = -1;
+
+            seciliResimKaynakYolu = null;
+            pbUrunResim.Image?.Dispose();
+            pbUrunResim.Image = null;
+            lblResimYolu.Text = "Seçilmedi";
+        }
+
         private void btnUrunKaydet_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtUrunAdi.Text) || cmbKategori.SelectedIndex == -1)
@@ -181,19 +194,90 @@ namespace Manav_otomasyonu
                     }
                 }
 
-                txtUrunAdi.Clear();
-                txtFiyat.Clear();
-                txtStok.Clear();
-                cmbKategori.SelectedIndex = -1;
-
-                seciliResimKaynakYolu = null;
-                pbUrunResim.Image?.Dispose();
-                pbUrunResim.Image = null;
-                lblResimYolu.Text = "Seçilmedi";
+                StokAlanlariniTemizle();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Stok işlemi sırasında hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Yanlış veya fazla eklenen ürünü onay alarak kaldırır
+        private void btnUrunKaldir_Click(object sender, EventArgs e)
+        {
+            string urunAdi = txtUrunAdi.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(urunAdi))
+            {
+                MessageBox.Show("Kaldırmak için ürün adını yazın.", "Eksik Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult onay = MessageBox.Show(
+                "\"" + urunAdi + "\" ürününü kaldırmak istediğinize emin misiniz?",
+                "Ürün Kaldır",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (onay != DialogResult.Yes)
+                return;
+
+            try
+            {
+                using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
+                {
+                    baglanti.Open();
+
+                    string silSql = "DELETE FROM urunler WHERE urun_adi = @ad";
+                    using (MySqlCommand cmd = new MySqlCommand(silSql, baglanti))
+                    {
+                        cmd.Parameters.AddWithValue("@ad", urunAdi);
+                        int etkilenen = cmd.ExecuteNonQuery();
+
+                        if (etkilenen > 0)
+                        {
+                            MessageBox.Show("Ürün kaldırıldı.", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            StokAlanlariniTemizle();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Bu isimde bir ürün bulunamadı.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                }
+            }
+            catch (MySqlException ex) when (ex.Number == 1451)
+            {
+                // Satış/ilişkili kaydı varsa silme yerine pasife çekmeyi dene (urunler tablosunda aktif sütunu varsa)
+                try
+                {
+                    using (MySqlConnection baglanti = DbBaglanti.BaglantiAl())
+                    {
+                        baglanti.Open();
+                        string pasifSql = "UPDATE urunler SET aktif = 0 WHERE urun_adi = @ad";
+                        using (MySqlCommand cmd = new MySqlCommand(pasifSql, baglanti))
+                        {
+                            cmd.Parameters.AddWithValue("@ad", urunAdi);
+                            int etkilenen = cmd.ExecuteNonQuery();
+                            if (etkilenen > 0)
+                            {
+                                MessageBox.Show("Ürün satış geçmişinde bulunduğu için pasife alındı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                                StokAlanlariniTemizle();
+                                return;
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    // aktif sütunu yoksa ana hatayı göster
+                }
+
+                MessageBox.Show("Bu ürün satış kayıtlarıyla ilişkili olduğu için doğrudan silinemiyor.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ürün kaldırılırken hata: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -234,7 +318,6 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Formdaki giriş kutularını ve seçili personel kaydını sıfırlar
         private void PersonelAlanlariniTemizle()
         {
             seciliPersonelId = -1;
@@ -244,7 +327,6 @@ namespace Manav_otomasyonu
             cmbRol.SelectedIndex = -1;
         }
 
-        // Personel tablosundaki kayıtları çekip DataGridView tablosunda gösterir
         private void PersonelleriListele()
         {
             try
@@ -269,7 +351,6 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Seçili personelin ad soyad, kullanıcı adı ve rol/yetki bilgisini günceller
         private void btnPersonelGuncelle_Click(object sender, EventArgs e)
         {
             if (seciliPersonelId <= 0)
@@ -305,7 +386,6 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Seçili personelin sadece şifresini yeni girilen değerle günceller
         private void btnSifreYenile_Click(object sender, EventArgs e)
         {
             if (seciliPersonelId <= 0)
@@ -344,7 +424,6 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Onay aldıktan sonra seçili personeli veritabanından siler
         private void btnPersonelSil_Click(object sender, EventArgs e)
         {
             if (seciliPersonelId <= 0)
@@ -380,7 +459,6 @@ namespace Manav_otomasyonu
             }
         }
 
-        // Tablodaki bir satıra tıklandığında personel bilgilerini kutulara doldurur ve ID'yi kaydeder
         private void dgvPersoneller_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && dgvPersoneller.Rows[e.RowIndex].Cells["id"].Value != null)
@@ -421,11 +499,9 @@ namespace Manav_otomasyonu
             if (onay != DialogResult.Yes)
                 return;
 
-            // Geçici form/seçim verilerini temizle
             PersonelAlanlariniTemizle();
             dgvPersoneller.DataSource = null;
 
-            // Giriş ekranını aç ve mevcut yönetim penceresini kapat
             Form_giris girisFormu = new Form_giris();
             girisFormu.StartPosition = FormStartPosition.CenterScreen;
             girisFormu.Show();
@@ -437,6 +513,12 @@ namespace Manav_otomasyonu
         private void btnResimSec_Click_1(object sender, EventArgs e)
         {
             btnResimSec_Click(sender, e);
+        }
+
+        // Designer'da Click olayı btn_urun_kaldir_Click olarak bağlıysa da tek noktaya yönlendir
+        private void btn_urun_kaldir_Click(object sender, EventArgs e)
+        {
+            btnUrunKaldir_Click(sender, e);
         }
     }
 }
